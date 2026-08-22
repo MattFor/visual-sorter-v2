@@ -1,401 +1,716 @@
 Algorithm,TestType,ArraySize,Duration_ms
-Heap Sort,Mixed,10,0.0083
-Heap Sort,All Negative,10,0.0059
-Heap Sort,All Positive,10,0.0066
-Heap Sort,Already Sorted,10,0.0057
-Heap Sort,Reverse Sorted,10,0.0056
-Heap Sort,Mixed,50,0.0029
-Heap Sort,All Negative,50,0.0315
-Heap Sort,All Positive,50,0.0294
-Heap Sort,Already Sorted,50,0.0178
-Heap Sort,Reverse Sorted,50,0.017
-Heap Sort,Mixed,100,0.03
-Heap Sort,All Negative,100,0.0331
-Heap Sort,All Positive,100,0.0656
-Heap Sort,Already Sorted,100,0.0157
-Heap Sort,Reverse Sorted,100,0.0339
-Heap Sort,Mixed,300,0.0651
-Heap Sort,All Negative,300,0.2267
-Heap Sort,All Positive,300,0.244
-Heap Sort,Already Sorted,300,0.0967
-Heap Sort,Reverse Sorted,300,0.0971
-Heap Sort,Mixed,750,0.2419
-Heap Sort,All Negative,750,0.3088
-Heap Sort,All Positive,750,0.3686
-Heap Sort,Already Sorted,750,0.1123
-Heap Sort,Reverse Sorted,750,0.2305
-Heap Sort,Mixed,1000,0.3219
-Heap Sort,All Negative,1000,0.893
-Heap Sort,All Positive,1000,0.4425
-Heap Sort,Already Sorted,1000,0.16
-Heap Sort,Reverse Sorted,1000,0.1541
-Heap Sort,Mixed,3000,0.4178
-Heap Sort,All Negative,3000,1.4173
-Heap Sort,All Positive,3000,1.4034
-Heap Sort,Already Sorted,3000,0.8451
-Heap Sort,Reverse Sorted,3000,0.4912
-Heap Sort,Mixed,4500,1.4404
-Heap Sort,All Negative,4500,2.2089
-Heap Sort,All Positive,4500,2.2104
-Heap Sort,Already Sorted,4500,1.3655
-Heap Sort,Reverse Sorted,4500,0.9074
-Heap Sort,Mixed,6000,2.2036
-Heap Sort,All Negative,6000,3.0665
-Heap Sort,All Positive,6000,3.0283
-Heap Sort,Already Sorted,6000,1.1685
-Heap Sort,Reverse Sorted,6000,1.4392
-Heap Sort,Mixed,7000,3.0113
-Heap Sort,All Negative,7000,3.7744
-Heap Sort,All Positive,7000,3.6447
-Heap Sort,Already Sorted,7000,1.571
-Heap Sort,Reverse Sorted,7000,1.1121
-Heap Sort,Mixed,8000,3.6385
-Heap Sort,All Negative,8000,4.267
-Heap Sort,All Positive,8000,4.3743
-Heap Sort,Already Sorted,8000,1.7185
-Heap Sort,Reverse Sorted,8000,2.3684
-Heap Sort,Mixed,9000,4.9237
-Heap Sort,All Negative,9000,4.838
-Heap Sort,All Positive,9000,4.9686
-Heap Sort,Already Sorted,9000,1.8525
-Heap Sort,Reverse Sorted,9000,1.9994
-Heap Sort,Mixed,10000,4.7957
-Heap Sort,All Negative,10000,5.3885
-Heap Sort,All Positive,10000,5.4918
-Heap Sort,Already Sorted,10000,2.0176
-Heap Sort,Reverse Sorted,10000,1.9174
-Heap Sort,Mixed,15000,5.4622
-Heap Sort,All Negative,15000,8.6116
-Heap Sort,All Positive,15000,8.6764
-Heap Sort,Already Sorted,15000,2.9531
-Heap Sort,Reverse Sorted,15000,3.0008
-Heap Sort,Mixed,20000,8.617
-Heap Sort,All Negative,20000,11.686
-Heap Sort,All Positive,20000,11.7574
-Heap Sort,Already Sorted,20000,3.4011
-Heap Sort,Reverse Sorted,20000,3.8517
-Heap Sort,Mixed,30000,11.9722
-Heap Sort,All Negative,30000,18.5982
-Heap Sort,All Positive,30000,18.2718
-Heap Sort,Already Sorted,30000,5.747
-Heap Sort,Reverse Sorted,30000,4.9307
-Heap Sort,Mixed,40000,18.8665
-Heap Sort,All Negative,40000,25.7008
-Heap Sort,All Positive,40000,25.1766
-Heap Sort,Already Sorted,40000,6.5229
-Heap Sort,Reverse Sorted,40000,6.7114
-Heap Sort,Mixed,200000,24.9265
-Heap Sort,All Negative,200000,141.698
-Heap Sort,All Positive,200000,142.795
-Heap Sort,Already Sorted,200000,35.9444
-Heap Sort,Reverse Sorted,200000,35.1727
-Heap Sort,Mixed,500000,142.922
-Heap Sort,All Negative,500000,383.776
-Heap Sort,All Positive,500000,382.186
-Heap Sort,Already Sorted,500000,87.4723
-Heap Sort,Reverse Sorted,500000,87.4473
-Heap Sort,Mixed,1000000,383.422
-Heap Sort,All Negative,1000000,807.53
-Heap Sort,All Positive,1000000,810.148
-Heap Sort,Already Sorted,1000000,188.339
-Heap Sort,Reverse Sorted,1000000,188.049
-Timsort,Mixed,10,0.0269
-Timsort,All Negative,10,0.0022
-Timsort,All Positive,10,0.0023
-Timsort,Already Sorted,10,0.0016
-Timsort,Reverse Sorted,10,0.0044
-Timsort,Mixed,50,0.0144
-Timsort,All Negative,50,0.0195
-Timsort,All Positive,50,0.0192
-Timsort,Already Sorted,50,0.0019
-Timsort,Reverse Sorted,50,0.0019
-Timsort,Mixed,100,0.051
-Timsort,All Negative,100,0.0254
-Timsort,All Positive,100,0.0505
-Timsort,Already Sorted,100,0.0024
-Timsort,Reverse Sorted,100,0.0012
-Timsort,Mixed,300,0.2892
-Timsort,All Negative,300,0.0938
-Timsort,All Positive,300,0.2056
-Timsort,Already Sorted,300,0.005
-Timsort,Reverse Sorted,300,0.0047
-Timsort,Mixed,750,0.5245
-Timsort,All Negative,750,0.2477
-Timsort,All Positive,750,0.2619
-Timsort,Already Sorted,750,0.0092
-Timsort,Reverse Sorted,750,0.0099
-Timsort,Mixed,1000,0.333
-Timsort,All Negative,1000,0.3496
-Timsort,All Positive,1000,0.5482
-Timsort,Already Sorted,1000,0.0124
-Timsort,Reverse Sorted,1000,0.0125
-Timsort,Mixed,3000,1.7182
-Timsort,All Negative,3000,1.2083
-Timsort,All Positive,3000,1.2129
-Timsort,Already Sorted,3000,0.018
-Timsort,Reverse Sorted,3000,0.0359
-Timsort,Mixed,4500,2.1334
-Timsort,All Negative,4500,2.2394
-Timsort,All Positive,4500,1.9999
-Timsort,Already Sorted,4500,0.0501
-Timsort,Reverse Sorted,4500,0.0267
-Timsort,Mixed,6000,2.6741
-Timsort,All Negative,6000,2.6579
-Timsort,All Positive,6000,2.644
-Timsort,Already Sorted,6000,0.0751
-Timsort,Reverse Sorted,6000,0.0701
-Timsort,Mixed,7000,3.1658
-Timsort,All Negative,7000,3.211
-Timsort,All Positive,7000,3.1499
-Timsort,Already Sorted,7000,0.0766
-Timsort,Reverse Sorted,7000,0.0519
-Timsort,Mixed,8000,3.6526
-Timsort,All Negative,8000,3.5486
-Timsort,All Positive,8000,3.5163
-Timsort,Already Sorted,8000,0.0511
-Timsort,Reverse Sorted,8000,0.1145
-Timsort,Mixed,9000,4.3896
-Timsort,All Negative,9000,4.4252
-Timsort,All Positive,9000,4.415
-Timsort,Already Sorted,9000,0.109
-Timsort,Reverse Sorted,9000,0.0526
-Timsort,Mixed,10000,4.9564
-Timsort,All Negative,10000,5.1357
-Timsort,All Positive,10000,4.995
-Timsort,Already Sorted,10000,0.1083
-Timsort,Reverse Sorted,10000,0.0584
-Timsort,Mixed,15000,7.8194
-Timsort,All Negative,15000,7.8824
-Timsort,All Positive,15000,7.6853
-Timsort,Already Sorted,15000,0.0917
-Timsort,Reverse Sorted,15000,0.1035
-Timsort,Mixed,20000,11.136
-Timsort,All Negative,20000,10.9788
-Timsort,All Positive,20000,11.1257
-Timsort,Already Sorted,20000,0.1219
-Timsort,Reverse Sorted,20000,0.1151
-Timsort,Mixed,30000,17.4784
-Timsort,All Negative,30000,17.3315
-Timsort,All Positive,30000,17.1953
-Timsort,Already Sorted,30000,0.1638
-Timsort,Reverse Sorted,30000,0.1706
-Timsort,Mixed,40000,25.163
-Timsort,All Negative,40000,25.4366
-Timsort,All Positive,40000,25.211
-Timsort,Already Sorted,40000,0.2341
-Timsort,Reverse Sorted,40000,0.2287
-Timsort,Mixed,200000,191.399
-Timsort,All Negative,200000,188.859
-Timsort,All Positive,200000,189.237
-Timsort,Already Sorted,200000,1.1754
-Timsort,Reverse Sorted,200000,1.1869
-Timsort,Mixed,500000,710.489
-Timsort,All Negative,500000,706.694
-Timsort,All Positive,500000,705.088
-Timsort,Already Sorted,500000,2.9466
-Timsort,Reverse Sorted,500000,3.1094
-Timsort,Mixed,1000000,2173.22
-Timsort,All Negative,1000000,2168.84
-Timsort,All Positive,1000000,2169.8
-Timsort,Already Sorted,1000000,6.2407
-Timsort,Reverse Sorted,1000000,6.1598
-Radix LSD Bucket Sort,Mixed,10,0.0152
-Radix LSD Bucket Sort,All Negative,10,0.0149
-Radix LSD Bucket Sort,All Positive,10,0.0121
-Radix LSD Bucket Sort,Already Sorted,10,0.0074
-Radix LSD Bucket Sort,Reverse Sorted,10,0.0078
-Radix LSD Bucket Sort,Mixed,50,0.0251
-Radix LSD Bucket Sort,All Negative,50,0.0258
-Radix LSD Bucket Sort,All Positive,50,0.0253
-Radix LSD Bucket Sort,Already Sorted,50,0.0137
-Radix LSD Bucket Sort,Reverse Sorted,50,0.0072
-Radix LSD Bucket Sort,Mixed,100,0.0381
-Radix LSD Bucket Sort,All Negative,100,0.0189
-Radix LSD Bucket Sort,All Positive,100,0.0376
-Radix LSD Bucket Sort,Already Sorted,100,0.0181
-Radix LSD Bucket Sort,Reverse Sorted,100,0.0178
-Radix LSD Bucket Sort,Mixed,300,0.0508
-Radix LSD Bucket Sort,All Negative,300,0.0956
-Radix LSD Bucket Sort,All Positive,300,0.0485
-Radix LSD Bucket Sort,Already Sorted,300,0.0418
-Radix LSD Bucket Sort,Reverse Sorted,300,0.0217
-Radix LSD Bucket Sort,Mixed,750,0.2854
-Radix LSD Bucket Sort,All Negative,750,0.109
-Radix LSD Bucket Sort,All Positive,750,0.1834
-Radix LSD Bucket Sort,Already Sorted,750,0.1238
-Radix LSD Bucket Sort,Reverse Sorted,750,0.0945
-Radix LSD Bucket Sort,Mixed,1000,0.2488
-Radix LSD Bucket Sort,All Negative,1000,0.1784
-Radix LSD Bucket Sort,All Positive,1000,0.1568
-Radix LSD Bucket Sort,Already Sorted,1000,0.0631
-Radix LSD Bucket Sort,Reverse Sorted,1000,0.0624
-Radix LSD Bucket Sort,Mixed,3000,0.4801
-Radix LSD Bucket Sort,All Negative,3000,0.6949
-Radix LSD Bucket Sort,All Positive,3000,0.53
-Radix LSD Bucket Sort,Already Sorted,3000,0.1947
-Radix LSD Bucket Sort,Reverse Sorted,3000,0.2238
-Radix LSD Bucket Sort,Mixed,4500,0.772
-Radix LSD Bucket Sort,All Negative,4500,0.7203
-Radix LSD Bucket Sort,All Positive,4500,0.7143
-Radix LSD Bucket Sort,Already Sorted,4500,0.2877
-Radix LSD Bucket Sort,Reverse Sorted,4500,0.4215
-Radix LSD Bucket Sort,Mixed,6000,0.9537
-Radix LSD Bucket Sort,All Negative,6000,0.9163
-Radix LSD Bucket Sort,All Positive,6000,0.9176
-Radix LSD Bucket Sort,Already Sorted,6000,0.3908
-Radix LSD Bucket Sort,Reverse Sorted,6000,0.7627
-Radix LSD Bucket Sort,Mixed,7000,1.0506
-Radix LSD Bucket Sort,All Negative,7000,1.1027
-Radix LSD Bucket Sort,All Positive,7000,1.0781
-Radix LSD Bucket Sort,Already Sorted,7000,0.8042
-Radix LSD Bucket Sort,Reverse Sorted,7000,0.4592
-Radix LSD Bucket Sort,Mixed,8000,1.1966
-Radix LSD Bucket Sort,All Negative,8000,1.1919
-Radix LSD Bucket Sort,All Positive,8000,1.1957
-Radix LSD Bucket Sort,Already Sorted,8000,0.5335
-Radix LSD Bucket Sort,Reverse Sorted,8000,0.6084
-Radix LSD Bucket Sort,Mixed,9000,1.51
-Radix LSD Bucket Sort,All Negative,9000,1.3545
-Radix LSD Bucket Sort,All Positive,9000,1.3401
-Radix LSD Bucket Sort,Already Sorted,9000,0.5885
-Radix LSD Bucket Sort,Reverse Sorted,9000,0.6213
-Radix LSD Bucket Sort,Mixed,10000,1.4952
-Radix LSD Bucket Sort,All Negative,10000,1.5098
-Radix LSD Bucket Sort,All Positive,10000,1.5151
-Radix LSD Bucket Sort,Already Sorted,10000,0.8297
-Radix LSD Bucket Sort,Reverse Sorted,10000,0.9006
-Radix LSD Bucket Sort,Mixed,15000,2.141
-Radix LSD Bucket Sort,All Negative,15000,2.0711
-Radix LSD Bucket Sort,All Positive,15000,2.0651
-Radix LSD Bucket Sort,Already Sorted,15000,0.9041
-Radix LSD Bucket Sort,Reverse Sorted,15000,0.9572
-Radix LSD Bucket Sort,Mixed,20000,2.824
-Radix LSD Bucket Sort,All Negative,20000,2.7964
-Radix LSD Bucket Sort,All Positive,20000,2.7392
-Radix LSD Bucket Sort,Already Sorted,20000,1.7533
-Radix LSD Bucket Sort,Reverse Sorted,20000,1.1653
-Radix LSD Bucket Sort,Mixed,30000,4.7742
-Radix LSD Bucket Sort,All Negative,30000,4.8506
-Radix LSD Bucket Sort,All Positive,30000,4.6342
-Radix LSD Bucket Sort,Already Sorted,30000,1.9715
-Radix LSD Bucket Sort,Reverse Sorted,30000,2.0175
-Radix LSD Bucket Sort,Mixed,40000,6.8091
-Radix LSD Bucket Sort,All Negative,40000,5.9909
-Radix LSD Bucket Sort,All Positive,40000,6.1417
-Radix LSD Bucket Sort,Already Sorted,40000,2.5304
-Radix LSD Bucket Sort,Reverse Sorted,40000,2.4518
-Radix LSD Bucket Sort,Mixed,200000,36.1
-Radix LSD Bucket Sort,All Negative,200000,33.803
-Radix LSD Bucket Sort,All Positive,200000,36.1418
-Radix LSD Bucket Sort,Already Sorted,200000,15.3584
-Radix LSD Bucket Sort,Reverse Sorted,200000,15.6593
-Radix LSD Bucket Sort,Mixed,500000,88.4489
-Radix LSD Bucket Sort,All Negative,500000,87.8705
-Radix LSD Bucket Sort,All Positive,500000,87.9506
-Radix LSD Bucket Sort,Already Sorted,500000,38.8655
-Radix LSD Bucket Sort,Reverse Sorted,500000,39.3075
-Radix LSD Bucket Sort,Mixed,1000000,182.757
-Radix LSD Bucket Sort,All Negative,1000000,175.553
-Radix LSD Bucket Sort,All Positive,1000000,178.029
-Radix LSD Bucket Sort,Already Sorted,1000000,77.6807
-Radix LSD Bucket Sort,Reverse Sorted,1000000,77.8398
-Quicksort,Mixed,10,0.0324
-Quicksort,All Negative,10,0.0055
-Quicksort,All Positive,10,0.0055
-Quicksort,Already Sorted,10,0.0008
-Quicksort,Reverse Sorted,10,0.0053
-Quicksort,Mixed,50,0.0409
-Quicksort,All Negative,50,0.0397
-Quicksort,All Positive,50,0.0412
-Quicksort,Already Sorted,50,0.0026
-Quicksort,Reverse Sorted,50,0.0024
-Quicksort,Mixed,100,0.1453
-Quicksort,All Negative,100,0.0921
-Quicksort,All Positive,100,0.0975
-Quicksort,Already Sorted,100,0.0028
-Quicksort,Reverse Sorted,100,0.0018
-Quicksort,Mixed,300,0.3503
-Quicksort,All Negative,300,0.6427
-Quicksort,All Positive,300,0.378
-Quicksort,Already Sorted,300,0.0154
-Quicksort,Reverse Sorted,300,0.0052
-Quicksort,Mixed,750,1.3184
-Quicksort,All Negative,750,1.1236
-Quicksort,All Positive,750,1.1343
-Quicksort,Already Sorted,750,0.0105
-Quicksort,Reverse Sorted,750,0.0106
-Quicksort,Mixed,1000,1.9696
-Quicksort,All Negative,1000,1.5492
-Quicksort,All Positive,1000,1.4654
-Quicksort,Already Sorted,1000,0.0138
-Quicksort,Reverse Sorted,1000,0.0078
-Quicksort,Mixed,3000,5.6031
-Quicksort,All Negative,3000,5.3637
-Quicksort,All Positive,3000,5.251
-Quicksort,Already Sorted,3000,0.0374
-Quicksort,Reverse Sorted,3000,0.0213
-Quicksort,Mixed,4500,8.3093
-Quicksort,All Negative,4500,8.4843
-Quicksort,All Positive,4500,8.517
-Quicksort,Already Sorted,4500,0.0316
-Quicksort,Reverse Sorted,4500,0.0317
-Quicksort,Mixed,6000,12.5597
-Quicksort,All Negative,6000,11.4752
-Quicksort,All Positive,6000,11.4257
-Quicksort,Already Sorted,6000,0.0522
-Quicksort,Reverse Sorted,6000,0.0419
-Quicksort,Mixed,7000,13.769
-Quicksort,All Negative,7000,13.7977
-Quicksort,All Positive,7000,13.8348
-Quicksort,Already Sorted,7000,0.0484
-Quicksort,Reverse Sorted,7000,0.0592
-Quicksort,Mixed,8000,16.0587
-Quicksort,All Negative,8000,14.3876
-Quicksort,All Positive,8000,13.7532
-Quicksort,Already Sorted,8000,0.0499
-Quicksort,Reverse Sorted,8000,0.0459
-Quicksort,Mixed,9000,15.847
-Quicksort,All Negative,9000,16.0018
-Quicksort,All Positive,9000,16.1244
-Quicksort,Already Sorted,9000,0.0538
-Quicksort,Reverse Sorted,9000,0.056
-Quicksort,Mixed,10000,17.7039
-Quicksort,All Negative,10000,17.43
-Quicksort,All Positive,10000,17.1594
-Quicksort,Already Sorted,10000,0.0589
-Quicksort,Reverse Sorted,10000,0.0571
-Quicksort,Mixed,15000,28.522
-Quicksort,All Negative,15000,28.3528
-Quicksort,All Positive,15000,27.5007
-Quicksort,Already Sorted,15000,0.0882
-Quicksort,Reverse Sorted,15000,0.17
-Quicksort,Mixed,20000,39.527
-Quicksort,All Negative,20000,38.5071
-Quicksort,All Positive,20000,39.0186
-Quicksort,Already Sorted,20000,0.1158
-Quicksort,Reverse Sorted,20000,0.113
-Quicksort,Mixed,30000,61.2283
-Quicksort,All Negative,30000,59.6616
-Quicksort,All Positive,30000,60.8387
-Quicksort,Already Sorted,30000,0.1689
-Quicksort,Reverse Sorted,30000,0.1694
-Quicksort,Mixed,40000,81.4886
-Quicksort,All Negative,40000,83.5194
-Quicksort,All Positive,40000,83.5295
-Quicksort,Already Sorted,40000,0.226
-Quicksort,Reverse Sorted,40000,0.2264
-Quicksort,Mixed,200000,495.807
-Quicksort,All Negative,200000,459.738
-Quicksort,All Positive,200000,455.604
-Quicksort,Already Sorted,200000,1.1809
-Quicksort,Reverse Sorted,200000,1.1555
-Quicksort,Mixed,500000,1233.19
-Quicksort,All Negative,500000,1136.49
-Quicksort,All Positive,500000,1167.39
-Quicksort,Already Sorted,500000,2.8972
-Quicksort,Reverse Sorted,500000,3.1811
-Quicksort,Mixed,1000000,2478.66
-Quicksort,All Negative,1000000,2290.67
-Quicksort,All Positive,1000000,2298.28
-Quicksort,Already Sorted,1000000,6.2054
-Quicksort,Reverse Sorted,1000000,6.0848
+Bubble Sort,Mixed,10,0.00747
+Bubble Sort,All Negative,10,0.00243
+Bubble Sort,All Positive,10,0.00241
+Bubble Sort,Already Sorted,10,0.00051
+Bubble Sort,Reverse Sorted,10,0.00298
+Bubble Sort,Mixed,50,0.05855
+Bubble Sort,All Negative,50,0.06088
+Bubble Sort,All Positive,50,0.084141
+Bubble Sort,Already Sorted,50,0.00215
+Bubble Sort,Reverse Sorted,50,0.06766
+Bubble Sort,Mixed,100,0.233401
+Bubble Sort,All Negative,100,0.245891
+Bubble Sort,All Positive,100,0.239181
+Bubble Sort,Already Sorted,100,0.00413
+Bubble Sort,Reverse Sorted,100,0.253161
+Bubble Sort,Mixed,300,2.11838
+Bubble Sort,All Negative,300,2.13185
+Bubble Sort,All Positive,300,2.16111
+Bubble Sort,Already Sorted,300,0.01201
+Bubble Sort,Reverse Sorted,300,2.4531
+Bubble Sort,Mixed,750,13.5384
+Bubble Sort,All Negative,750,13.7814
+Bubble Sort,All Positive,750,13.4912
+Bubble Sort,Already Sorted,750,0.02993
+Bubble Sort,Reverse Sorted,750,14.303
+Bubble Sort,Mixed,1000,24.0892
+Bubble Sort,All Negative,1000,24.2917
+Bubble Sort,All Positive,1000,24.0359
+Bubble Sort,Already Sorted,1000,0.039851
+Bubble Sort,Reverse Sorted,1000,25.5745
+Bubble Sort,Mixed,3000,221.69
+Bubble Sort,All Negative,3000,223.07
+Bubble Sort,All Positive,3000,222.81
+Bubble Sort,Already Sorted,3000,0.12707
+Bubble Sort,Reverse Sorted,3000,230.609
+Bubble Sort,Mixed,4500,504.604
+Bubble Sort,All Negative,4500,502.416
+Bubble Sort,All Positive,4500,505.889
+Bubble Sort,Already Sorted,4500,0.184761
+Bubble Sort,Reverse Sorted,4500,517.047
+Bubble Sort,Mixed,6000,898.993
+Bubble Sort,All Negative,6000,899.255
+Bubble Sort,All Positive,6000,901.323
+Bubble Sort,Already Sorted,6000,0.242281
+Bubble Sort,Reverse Sorted,6000,923.625
+Bubble Sort,Mixed,7000,1222.26
+Bubble Sort,All Negative,7000,1231.36
+Bubble Sort,All Positive,7000,1225.15
+Bubble Sort,Already Sorted,7000,0.283051
+Bubble Sort,Reverse Sorted,7000,1255.74
+Bubble Sort,Mixed,8000,1593.28
+Bubble Sort,All Negative,8000,1594.14
+Bubble Sort,All Positive,8000,1594.67
+Bubble Sort,Already Sorted,8000,0.333181
+Bubble Sort,Reverse Sorted,8000,1643.81
+Bubble Sort,Mixed,9000,2021.19
+Bubble Sort,All Negative,9000,2026.01
+Bubble Sort,All Positive,9000,2032.54
+Bubble Sort,Already Sorted,9000,0.363421
+Bubble Sort,Reverse Sorted,9000,2086.26
+Bubble Sort,Mixed,10000,2550.31
+Bubble Sort,All Negative,10000,2540.08
+Bubble Sort,All Positive,10000,2527.29
+Bubble Sort,Already Sorted,10000,0.418262
+Bubble Sort,Reverse Sorted,10000,2588.13
+Insertion Sort,Mixed,10,0.00271
+Insertion Sort,All Negative,10,0.00148
+Insertion Sort,All Positive,10,0.00221
+Insertion Sort,Already Sorted,10,0.00057
+Insertion Sort,Reverse Sorted,10,0.00274
+Insertion Sort,Mixed,50,0.03191
+Insertion Sort,All Negative,50,0.03703
+Insertion Sort,All Positive,50,0.030411
+Insertion Sort,Already Sorted,50,0.0021
+Insertion Sort,Reverse Sorted,50,0.07032
+Insertion Sort,Mixed,100,0.1285
+Insertion Sort,All Negative,100,0.13328
+Insertion Sort,All Positive,100,0.137161
+Insertion Sort,Already Sorted,100,0.00401
+Insertion Sort,Reverse Sorted,100,0.255541
+Insertion Sort,Mixed,300,1.1193
+Insertion Sort,All Negative,300,1.14021
+Insertion Sort,All Positive,300,1.20047
+Insertion Sort,Already Sorted,300,0.01169
+Insertion Sort,Reverse Sorted,300,2.26296
+Insertion Sort,Mixed,750,6.92057
+Insertion Sort,All Negative,750,7.3757
+Insertion Sort,All Positive,750,6.67503
+Insertion Sort,Already Sorted,750,0.02876
+Insertion Sort,Reverse Sorted,750,14.078
+Insertion Sort,Mixed,1000,12.5456
+Insertion Sort,All Negative,1000,12.6347
+Insertion Sort,All Positive,1000,12.5954
+Insertion Sort,Already Sorted,1000,0.03834
+Insertion Sort,Reverse Sorted,1000,25.0742
+Insertion Sort,Mixed,3000,113.952
+Insertion Sort,All Negative,3000,110.673
+Insertion Sort,All Positive,3000,114.174
+Insertion Sort,Already Sorted,3000,0.12346
+Insertion Sort,Reverse Sorted,3000,227.24
+Insertion Sort,Mixed,4500,248.633
+Insertion Sort,All Negative,4500,255.472
+Insertion Sort,All Positive,4500,252.975
+Insertion Sort,Already Sorted,4500,0.17228
+Insertion Sort,Reverse Sorted,4500,511.545
+Insertion Sort,Mixed,6000,454.847
+Insertion Sort,All Negative,6000,445.774
+Insertion Sort,All Positive,6000,453.231
+Insertion Sort,Already Sorted,6000,0.22517
+Insertion Sort,Reverse Sorted,6000,895.404
+Insertion Sort,Mixed,7000,611.325
+Insertion Sort,All Negative,7000,594.566
+Insertion Sort,All Positive,7000,603.349
+Insertion Sort,Already Sorted,7000,0.271881
+Insertion Sort,Reverse Sorted,7000,1212.47
+Insertion Sort,Mixed,8000,783.57
+Insertion Sort,All Negative,8000,792.743
+Insertion Sort,All Positive,8000,803.438
+Insertion Sort,Already Sorted,8000,0.489352
+Insertion Sort,Reverse Sorted,8000,1587.09
+Insertion Sort,Mixed,9000,995.287
+Insertion Sort,All Negative,9000,1020.76
+Insertion Sort,All Positive,9000,1007.64
+Insertion Sort,Already Sorted,9000,0.337761
+Insertion Sort,Reverse Sorted,9000,2005.32
+Insertion Sort,Mixed,10000,1245.13
+Insertion Sort,All Negative,10000,1239.86
+Insertion Sort,All Positive,10000,1239.42
+Insertion Sort,Already Sorted,10000,0.399162
+Insertion Sort,Reverse Sorted,10000,2495.58
+Selection Sort,Mixed,10,0.011691
+Selection Sort,All Negative,10,0.00273
+Selection Sort,All Positive,10,0.00268
+Selection Sort,Already Sorted,10,0.00249
+Selection Sort,Reverse Sorted,10,0.0027
+Selection Sort,Mixed,50,0.05451
+Selection Sort,All Negative,50,0.05446
+Selection Sort,All Positive,50,0.05432
+Selection Sort,Already Sorted,50,0.056801
+Selection Sort,Reverse Sorted,50,0.05266
+Selection Sort,Mixed,100,0.210851
+Selection Sort,All Negative,100,0.20999
+Selection Sort,All Positive,100,0.22071
+Selection Sort,Already Sorted,100,0.231081
+Selection Sort,Reverse Sorted,100,0.211161
+Selection Sort,Mixed,300,1.89332
+Selection Sort,All Negative,300,1.91016
+Selection Sort,All Positive,300,1.87376
+Selection Sort,Already Sorted,300,1.88926
+Selection Sort,Reverse Sorted,300,1.93191
+Selection Sort,Mixed,750,11.7538
+Selection Sort,All Negative,750,11.9383
+Selection Sort,All Positive,750,11.8567
+Selection Sort,Already Sorted,750,11.7142
+Selection Sort,Reverse Sorted,750,11.5865
+Selection Sort,Mixed,1000,20.6947
+Selection Sort,All Negative,1000,20.7634
+Selection Sort,All Positive,1000,20.7397
+Selection Sort,Already Sorted,1000,20.6439
+Selection Sort,Reverse Sorted,1000,20.6118
+Selection Sort,Mixed,3000,185.949
+Selection Sort,All Negative,3000,185.954
+Selection Sort,All Positive,3000,185.931
+Selection Sort,Already Sorted,3000,185.409
+Selection Sort,Reverse Sorted,3000,184.337
+Selection Sort,Mixed,4500,419.134
+Selection Sort,All Negative,4500,420.985
+Selection Sort,All Positive,4500,421.511
+Selection Sort,Already Sorted,4500,420.358
+Selection Sort,Reverse Sorted,4500,419.699
+Selection Sort,Mixed,6000,746.163
+Selection Sort,All Negative,6000,747.155
+Selection Sort,All Positive,6000,743.823
+Selection Sort,Already Sorted,6000,746.517
+Selection Sort,Reverse Sorted,6000,745.502
+Selection Sort,Mixed,7000,1024.76
+Selection Sort,All Negative,7000,1017.8
+Selection Sort,All Positive,7000,1009.52
+Selection Sort,Already Sorted,7000,1011.98
+Selection Sort,Reverse Sorted,7000,993.39
+Selection Sort,Mixed,8000,1304.12
+Selection Sort,All Negative,8000,1289.07
+Selection Sort,All Positive,8000,1293.46
+Selection Sort,Already Sorted,8000,1301.03
+Selection Sort,Reverse Sorted,8000,1295.79
+Selection Sort,Mixed,9000,1653.7
+Selection Sort,All Negative,9000,1644.72
+Selection Sort,All Positive,9000,1642.04
+Selection Sort,Already Sorted,9000,1667.83
+Selection Sort,Reverse Sorted,9000,1669.07
+Selection Sort,Mixed,10000,2060.08
+Selection Sort,All Negative,10000,2070.78
+Selection Sort,All Positive,10000,2075.9
+Selection Sort,Already Sorted,10000,2078.7
+Selection Sort,Reverse Sorted,10000,2065.17
+Quicksort,Mixed,10,0.00574
+Quicksort,All Negative,10,0.00288
+Quicksort,All Positive,10,0.00242
+Quicksort,Already Sorted,10,0.00259
+Quicksort,Reverse Sorted,10,0.00216
+Quicksort,Mixed,50,0.01872
+Quicksort,All Negative,50,0.01815
+Quicksort,All Positive,50,0.0193
+Quicksort,Already Sorted,50,0.01615
+Quicksort,Reverse Sorted,50,0.01901
+Quicksort,Mixed,100,0.04049
+Quicksort,All Negative,100,0.04676
+Quicksort,All Positive,100,0.04158
+Quicksort,Already Sorted,100,0.0356
+Quicksort,Reverse Sorted,100,0.04595
+Quicksort,Mixed,300,0.164711
+Quicksort,All Negative,300,0.187921
+Quicksort,All Positive,300,0.159291
+Quicksort,Already Sorted,300,0.14166
+Quicksort,Reverse Sorted,300,0.191671
+Quicksort,Mixed,750,0.465782
+Quicksort,All Negative,750,0.461161
+Quicksort,All Positive,750,0.476741
+Quicksort,Already Sorted,750,0.378701
+Quicksort,Reverse Sorted,750,0.623172
+Quicksort,Mixed,1000,0.680692
+Quicksort,All Negative,1000,0.662782
+Quicksort,All Positive,1000,0.695432
+Quicksort,Already Sorted,1000,0.503031
+Quicksort,Reverse Sorted,1000,0.873793
+Quicksort,Mixed,3000,2.32005
+Quicksort,All Negative,3000,2.4388
+Quicksort,All Positive,3000,2.38383
+Quicksort,Already Sorted,3000,1.86443
+Quicksort,Reverse Sorted,3000,3.30281
+Quicksort,Mixed,4500,3.66939
+Quicksort,All Negative,4500,3.70505
+Quicksort,All Positive,4500,3.80756
+Quicksort,Already Sorted,4500,2.86031
+Quicksort,Reverse Sorted,4500,5.26857
+Quicksort,Mixed,6000,5.14057
+Quicksort,All Negative,6000,5.12098
+Quicksort,All Positive,6000,5.09748
+Quicksort,Already Sorted,6000,4.04078
+Quicksort,Reverse Sorted,6000,7.37044
+Quicksort,Mixed,7000,5.86471
+Quicksort,All Negative,7000,5.92423
+Quicksort,All Positive,7000,6.04819
+Quicksort,Already Sorted,7000,4.7247
+Quicksort,Reverse Sorted,7000,9.05664
+Quicksort,Mixed,8000,6.90762
+Quicksort,All Negative,8000,7.18372
+Quicksort,All Positive,8000,7.09599
+Quicksort,Already Sorted,8000,5.3876
+Quicksort,Reverse Sorted,8000,10.5141
+Quicksort,Mixed,9000,8.02246
+Quicksort,All Negative,9000,8.08079
+Quicksort,All Positive,9000,8.55629
+Quicksort,Already Sorted,9000,6.37021
+Quicksort,Reverse Sorted,9000,11.8054
+Quicksort,Mixed,10000,9.09836
+Quicksort,All Negative,10000,9.25091
+Quicksort,All Positive,10000,9.06491
+Quicksort,Already Sorted,10000,7.06769
+Quicksort,Reverse Sorted,10000,13.2238
+Shell Sort,Mixed,10,0.00227
+Shell Sort,All Negative,10,0.00203
+Shell Sort,All Positive,10,0.00214
+Shell Sort,Already Sorted,10,0.0012
+Shell Sort,Reverse Sorted,10,0.00197
+Shell Sort,Mixed,50,0.01931
+Shell Sort,All Negative,50,0.02034
+Shell Sort,All Positive,50,0.01832
+Shell Sort,Already Sorted,50,0.00829
+Shell Sort,Reverse Sorted,50,0.01428
+Shell Sort,Mixed,100,0.04387
+Shell Sort,All Negative,100,0.0434
+Shell Sort,All Positive,100,0.04667
+Shell Sort,Already Sorted,100,0.01994
+Shell Sort,Reverse Sorted,100,0.03321
+Shell Sort,Mixed,300,0.183571
+Shell Sort,All Negative,300,0.182931
+Shell Sort,All Positive,300,0.182551
+Shell Sort,Already Sorted,300,0.08774
+Shell Sort,Reverse Sorted,300,0.132881
+Shell Sort,Mixed,750,0.591202
+Shell Sort,All Negative,750,0.562672
+Shell Sort,All Positive,750,0.578452
+Shell Sort,Already Sorted,750,0.23352
+Shell Sort,Reverse Sorted,750,0.401191
+Shell Sort,Mixed,1000,0.794583
+Shell Sort,All Negative,1000,0.819713
+Shell Sort,All Positive,1000,0.817173
+Shell Sort,Already Sorted,1000,0.310881
+Shell Sort,Reverse Sorted,1000,0.581382
+Shell Sort,Mixed,3000,3.02194
+Shell Sort,All Negative,3000,3.04851
+Shell Sort,All Positive,3000,3.14733
+Shell Sort,Already Sorted,3000,1.18575
+Shell Sort,Reverse Sorted,3000,1.99969
+Shell Sort,Mixed,4500,5.07294
+Shell Sort,All Negative,4500,5.03501
+Shell Sort,All Positive,4500,5.41499
+Shell Sort,Already Sorted,4500,1.9599
+Shell Sort,Reverse Sorted,4500,3.35206
+Shell Sort,Mixed,6000,7.07787
+Shell Sort,All Negative,6000,7.09908
+Shell Sort,All Positive,6000,7.04448
+Shell Sort,Already Sorted,6000,2.63964
+Shell Sort,Reverse Sorted,6000,4.39438
+Shell Sort,Mixed,7000,8.51567
+Shell Sort,All Negative,7000,8.544
+Shell Sort,All Positive,7000,8.83401
+Shell Sort,Already Sorted,7000,3.05243
+Shell Sort,Reverse Sorted,7000,5.08058
+Shell Sort,Mixed,8000,10.9637
+Shell Sort,All Negative,8000,10.205
+Shell Sort,All Positive,8000,10.3681
+Shell Sort,Already Sorted,8000,3.54645
+Shell Sort,Reverse Sorted,8000,6.1593
+Shell Sort,Mixed,9000,12.0611
+Shell Sort,All Negative,9000,11.6821
+Shell Sort,All Positive,9000,12.3634
+Shell Sort,Already Sorted,9000,4.32901
+Shell Sort,Reverse Sorted,9000,7.23944
+Shell Sort,Mixed,10000,14.2754
+Shell Sort,All Negative,10000,13.1825
+Shell Sort,All Positive,10000,13.7959
+Shell Sort,Already Sorted,10000,4.77749
+Shell Sort,Reverse Sorted,10000,8.04824
+Heap Sort,Mixed,10,0.00211
+Heap Sort,All Negative,10,0.00166
+Heap Sort,All Positive,10,0.00143
+Heap Sort,Already Sorted,10,0.00166
+Heap Sort,Reverse Sorted,10,0.00139
+Heap Sort,Mixed,50,0.01118
+Heap Sort,All Negative,50,0.01082
+Heap Sort,All Positive,50,0.01089
+Heap Sort,Already Sorted,50,0.01119
+Heap Sort,Reverse Sorted,50,0.00955
+Heap Sort,Mixed,100,0.02479
+Heap Sort,All Negative,100,0.02427
+Heap Sort,All Positive,100,0.02469
+Heap Sort,Already Sorted,100,0.02462
+Heap Sort,Reverse Sorted,100,0.02167
+Heap Sort,Mixed,300,0.089421
+Heap Sort,All Negative,300,0.08878
+Heap Sort,All Positive,300,0.088811
+Heap Sort,Already Sorted,300,0.10335
+Heap Sort,Reverse Sorted,300,0.07845
+Heap Sort,Mixed,750,0.254421
+Heap Sort,All Negative,750,0.262431
+Heap Sort,All Positive,750,0.254861
+Heap Sort,Already Sorted,750,0.291131
+Heap Sort,Reverse Sorted,750,0.242381
+Heap Sort,Mixed,1000,0.351011
+Heap Sort,All Negative,1000,0.365702
+Heap Sort,All Positive,1000,0.359662
+Heap Sort,Already Sorted,1000,0.358761
+Heap Sort,Reverse Sorted,1000,0.314051
+Heap Sort,Mixed,3000,1.22701
+Heap Sort,All Negative,3000,1.25898
+Heap Sort,All Positive,3000,1.23677
+Heap Sort,Already Sorted,3000,1.18529
+Heap Sort,Reverse Sorted,3000,1.11222
+Heap Sort,Mixed,4500,1.93813
+Heap Sort,All Negative,4500,1.94286
+Heap Sort,All Positive,4500,1.95346
+Heap Sort,Already Sorted,4500,1.82465
+Heap Sort,Reverse Sorted,4500,1.74981
+Heap Sort,Mixed,6000,2.69711
+Heap Sort,All Negative,6000,2.68992
+Heap Sort,All Positive,6000,2.66446
+Heap Sort,Already Sorted,6000,2.5136
+Heap Sort,Reverse Sorted,6000,2.3647
+Heap Sort,Mixed,7000,3.19987
+Heap Sort,All Negative,7000,3.16708
+Heap Sort,All Positive,7000,3.19988
+Heap Sort,Already Sorted,7000,2.95984
+Heap Sort,Reverse Sorted,7000,2.80907
+Heap Sort,Mixed,8000,3.69271
+Heap Sort,All Negative,8000,3.64864
+Heap Sort,All Positive,8000,3.7147
+Heap Sort,Already Sorted,8000,3.42659
+Heap Sort,Reverse Sorted,8000,3.23066
+Heap Sort,Mixed,9000,4.19029
+Heap Sort,All Negative,9000,4.21493
+Heap Sort,All Positive,9000,4.19395
+Heap Sort,Already Sorted,9000,3.91362
+Heap Sort,Reverse Sorted,9000,3.67619
+Heap Sort,Mixed,10000,4.70533
+Heap Sort,All Negative,10000,4.73283
+Heap Sort,All Positive,10000,4.73201
+Heap Sort,Already Sorted,10000,4.48205
+Heap Sort,Reverse Sorted,10000,4.19246
+Radix LSD Bucket Sort,Mixed,10,0.00592
+Radix LSD Bucket Sort,All Negative,10,0.0035
+Radix LSD Bucket Sort,All Positive,10,0.00349
+Radix LSD Bucket Sort,Already Sorted,10,0.00338
+Radix LSD Bucket Sort,Reverse Sorted,10,0.00348
+Radix LSD Bucket Sort,Mixed,50,0.00932
+Radix LSD Bucket Sort,All Negative,50,0.00912
+Radix LSD Bucket Sort,All Positive,50,0.01028
+Radix LSD Bucket Sort,Already Sorted,50,0.00983
+Radix LSD Bucket Sort,Reverse Sorted,50,0.00986
+Radix LSD Bucket Sort,Mixed,100,0.01782
+Radix LSD Bucket Sort,All Negative,100,0.01703
+Radix LSD Bucket Sort,All Positive,100,0.01584
+Radix LSD Bucket Sort,Already Sorted,100,0.0155
+Radix LSD Bucket Sort,Reverse Sorted,100,0.01563
+Radix LSD Bucket Sort,Mixed,300,0.06616
+Radix LSD Bucket Sort,All Negative,300,0.05067
+Radix LSD Bucket Sort,All Positive,300,0.047361
+Radix LSD Bucket Sort,Already Sorted,300,0.04268
+Radix LSD Bucket Sort,Reverse Sorted,300,0.04275
+Radix LSD Bucket Sort,Mixed,750,0.12155
+Radix LSD Bucket Sort,All Negative,750,0.11478
+Radix LSD Bucket Sort,All Positive,750,0.11684
+Radix LSD Bucket Sort,Already Sorted,750,0.113261
+Radix LSD Bucket Sort,Reverse Sorted,750,0.12957
+Radix LSD Bucket Sort,Mixed,1000,0.15915
+Radix LSD Bucket Sort,All Negative,1000,0.140621
+Radix LSD Bucket Sort,All Positive,1000,0.166341
+Radix LSD Bucket Sort,Already Sorted,1000,0.146981
+Radix LSD Bucket Sort,Reverse Sorted,1000,0.13609
+Radix LSD Bucket Sort,Mixed,3000,0.417672
+Radix LSD Bucket Sort,All Negative,3000,0.457561
+Radix LSD Bucket Sort,All Positive,3000,0.436152
+Radix LSD Bucket Sort,Already Sorted,3000,0.435281
+Radix LSD Bucket Sort,Reverse Sorted,3000,0.418181
+Radix LSD Bucket Sort,Mixed,4500,0.651932
+Radix LSD Bucket Sort,All Negative,4500,0.668173
+Radix LSD Bucket Sort,All Positive,4500,0.638472
+Radix LSD Bucket Sort,Already Sorted,4500,0.644622
+Radix LSD Bucket Sort,Reverse Sorted,4500,0.620582
+Radix LSD Bucket Sort,Mixed,6000,0.935894
+Radix LSD Bucket Sort,All Negative,6000,0.927213
+Radix LSD Bucket Sort,All Positive,6000,0.936503
+Radix LSD Bucket Sort,Already Sorted,6000,0.891783
+Radix LSD Bucket Sort,Reverse Sorted,6000,0.898173
+Radix LSD Bucket Sort,Mixed,7000,1.00769
+Radix LSD Bucket Sort,All Negative,7000,0.996944
+Radix LSD Bucket Sort,All Positive,7000,1.07078
+Radix LSD Bucket Sort,Already Sorted,7000,0.999984
+Radix LSD Bucket Sort,Reverse Sorted,7000,0.991354
+Radix LSD Bucket Sort,Mixed,8000,1.2436
+Radix LSD Bucket Sort,All Negative,8000,1.259
+Radix LSD Bucket Sort,All Positive,8000,1.15976
+Radix LSD Bucket Sort,Already Sorted,8000,1.21818
+Radix LSD Bucket Sort,Reverse Sorted,8000,1.27397
+Radix LSD Bucket Sort,Mixed,9000,1.34543
+Radix LSD Bucket Sort,All Negative,9000,1.32557
+Radix LSD Bucket Sort,All Positive,9000,1.28758
+Radix LSD Bucket Sort,Already Sorted,9000,1.34122
+Radix LSD Bucket Sort,Reverse Sorted,9000,1.33693
+Radix LSD Bucket Sort,Mixed,10000,1.56896
+Radix LSD Bucket Sort,All Negative,10000,1.52781
+Radix LSD Bucket Sort,All Positive,10000,1.47616
+Radix LSD Bucket Sort,Already Sorted,10000,1.45846
+Radix LSD Bucket Sort,Reverse Sorted,10000,1.45402
+Cocktail Sort,Mixed,10,0.00291
+Cocktail Sort,All Negative,10,0.00205
+Cocktail Sort,All Positive,10,0.00206
+Cocktail Sort,Already Sorted,10,0.00046
+Cocktail Sort,Reverse Sorted,10,0.00279
+Cocktail Sort,Mixed,50,0.05194
+Cocktail Sort,All Negative,50,0.04434
+Cocktail Sort,All Positive,50,0.05249
+Cocktail Sort,Already Sorted,50,0.00215
+Cocktail Sort,Reverse Sorted,50,0.062581
+Cocktail Sort,Mixed,100,0.19136
+Cocktail Sort,All Negative,100,0.200931
+Cocktail Sort,All Positive,100,0.210551
+Cocktail Sort,Already Sorted,100,0.00428
+Cocktail Sort,Reverse Sorted,100,0.251381
+Cocktail Sort,Mixed,300,1.6339
+Cocktail Sort,All Negative,300,1.74633
+Cocktail Sort,All Positive,300,1.66832
+Cocktail Sort,Already Sorted,300,0.01227
+Cocktail Sort,Reverse Sorted,300,2.32185
+Cocktail Sort,Mixed,750,10.6206
+Cocktail Sort,All Negative,750,11.1528
+Cocktail Sort,All Positive,750,11.469
+Cocktail Sort,Already Sorted,750,0.03092
+Cocktail Sort,Reverse Sorted,750,14.5874
+Cocktail Sort,Mixed,1000,19.1633
+Cocktail Sort,All Negative,1000,19.5627
+Cocktail Sort,All Positive,1000,19.0631
+Cocktail Sort,Already Sorted,1000,0.04116
+Cocktail Sort,Reverse Sorted,1000,25.8443
+Cocktail Sort,Mixed,3000,176.434
+Cocktail Sort,All Negative,3000,176.134
+Cocktail Sort,All Positive,3000,177.179
+Cocktail Sort,Already Sorted,3000,0.123631
+Cocktail Sort,Reverse Sorted,3000,233.204
+Cocktail Sort,Mixed,4500,397.931
+Cocktail Sort,All Negative,4500,393.533
+Cocktail Sort,All Positive,4500,401.084
+Cocktail Sort,Already Sorted,4500,0.200381
+Cocktail Sort,Reverse Sorted,4500,523.43
+Cocktail Sort,Mixed,6000,702.866
+Cocktail Sort,All Negative,6000,689.243
+Cocktail Sort,All Positive,6000,711.761
+Cocktail Sort,Already Sorted,6000,0.254871
+Cocktail Sort,Reverse Sorted,6000,932.858
+Cocktail Sort,Mixed,7000,955.855
+Cocktail Sort,All Negative,7000,966.109
+Cocktail Sort,All Positive,7000,973.313
+Cocktail Sort,Already Sorted,7000,0.286131
+Cocktail Sort,Reverse Sorted,7000,1254.42
+Cocktail Sort,Mixed,8000,1226.54
+Cocktail Sort,All Negative,8000,1255.51
+Cocktail Sort,All Positive,8000,1255.16
+Cocktail Sort,Already Sorted,8000,0.360011
+Cocktail Sort,Reverse Sorted,8000,1674.47
+Cocktail Sort,Mixed,9000,1602.92
+Cocktail Sort,All Negative,9000,1605.12
+Cocktail Sort,All Positive,9000,1590.8
+Cocktail Sort,Already Sorted,9000,0.361091
+Cocktail Sort,Reverse Sorted,9000,2074.93
+Cocktail Sort,Mixed,10000,1956.38
+Cocktail Sort,All Negative,10000,1947.44
+Cocktail Sort,All Positive,10000,1956.86
+Cocktail Sort,Already Sorted,10000,0.447362
+Cocktail Sort,Reverse Sorted,10000,2575
+Timsort,Mixed,10,0.0024
+Timsort,All Negative,10,0.00067
+Timsort,All Positive,10,0.0007
+Timsort,Already Sorted,10,0.00066
+Timsort,Reverse Sorted,10,0.00112
+Timsort,Mixed,50,0.00661
+Timsort,All Negative,50,0.00567
+Timsort,All Positive,50,0.00547
+Timsort,Already Sorted,50,0.00053
+Timsort,Reverse Sorted,50,0.007
+Timsort,Mixed,100,0.01461
+Timsort,All Negative,100,0.01435
+Timsort,All Positive,100,0.01412
+Timsort,Already Sorted,100,0.00085
+Timsort,Reverse Sorted,100,0.01688
+Timsort,Mixed,300,0.057131
+Timsort,All Negative,300,0.05412
+Timsort,All Positive,300,0.05633
+Timsort,Already Sorted,300,0.00208
+Timsort,Reverse Sorted,300,0.05712
+Timsort,Mixed,750,0.171981
+Timsort,All Negative,750,0.157341
+Timsort,All Positive,750,0.155291
+Timsort,Already Sorted,750,0.00488
+Timsort,Reverse Sorted,750,0.164491
+Timsort,Mixed,1000,0.21696
+Timsort,All Negative,1000,0.218231
+Timsort,All Positive,1000,0.219261
+Timsort,Already Sorted,1000,0.00647
+Timsort,Reverse Sorted,1000,0.21439
+Timsort,Mixed,3000,0.785923
+Timsort,All Negative,3000,0.795503
+Timsort,All Positive,3000,0.785533
+Timsort,Already Sorted,3000,0.01962
+Timsort,Reverse Sorted,3000,0.735763
+Timsort,Mixed,4500,1.31726
+Timsort,All Negative,4500,1.30554
+Timsort,All Positive,4500,1.31034
+Timsort,Already Sorted,4500,0.02886
+Timsort,Reverse Sorted,4500,1.19125
+Timsort,Mixed,6000,1.77433
+Timsort,All Negative,6000,1.75355
+Timsort,All Positive,6000,1.75955
+Timsort,Already Sorted,6000,0.03786
+Timsort,Reverse Sorted,6000,1.5965
+Timsort,Mixed,7000,2.11342
+Timsort,All Negative,7000,2.11131
+Timsort,All Positive,7000,2.10153
+Timsort,Already Sorted,7000,0.04476
+Timsort,Reverse Sorted,7000,1.89235
+Timsort,Mixed,8000,2.45243
+Timsort,All Negative,8000,2.44152
+Timsort,All Positive,8000,2.44564
+Timsort,Already Sorted,8000,0.05125
+Timsort,Reverse Sorted,8000,2.19008
+Timsort,Mixed,9000,2.90662
+Timsort,All Negative,9000,2.89081
+Timsort,All Positive,9000,2.87278
+Timsort,Already Sorted,9000,0.05671
+Timsort,Reverse Sorted,9000,2.58469
+Timsort,Mixed,10000,3.23535
+Timsort,All Negative,10000,3.23826
+Timsort,All Positive,10000,3.22374
+Timsort,Already Sorted,10000,0.06291
+Timsort,Reverse Sorted,10000,2.86764
+Gnome Sort,Mixed,10,0.00429
+Gnome Sort,All Negative,10,0.0031
+Gnome Sort,All Positive,10,0.00384
+Gnome Sort,Already Sorted,10,0.00052
+Gnome Sort,Reverse Sorted,10,0.00491
+Gnome Sort,Mixed,50,0.08314
+Gnome Sort,All Negative,50,0.06208
+Gnome Sort,All Positive,50,0.06333
+Gnome Sort,Already Sorted,50,0.0023
+Gnome Sort,Reverse Sorted,50,0.139331
+Gnome Sort,Mixed,100,0.23481
+Gnome Sort,All Negative,100,0.25177
+Gnome Sort,All Positive,100,0.289491
+Gnome Sort,Already Sorted,100,0.00462
+Gnome Sort,Reverse Sorted,100,0.519151
+Gnome Sort,Mixed,300,2.30386
+Gnome Sort,All Negative,300,2.43167
+Gnome Sort,All Positive,300,2.553
+Gnome Sort,Already Sorted,300,0.01355
+Gnome Sort,Reverse Sorted,300,4.64217
+Gnome Sort,Mixed,750,14.1188
+Gnome Sort,All Negative,750,14.6877
+Gnome Sort,All Positive,750,14.7608
+Gnome Sort,Already Sorted,750,0.03385
+Gnome Sort,Reverse Sorted,750,29.0984
+Gnome Sort,Mixed,1000,25.914
+Gnome Sort,All Negative,1000,25.5396
+Gnome Sort,All Positive,1000,24.7029
+Gnome Sort,Already Sorted,1000,0.04538
+Gnome Sort,Reverse Sorted,1000,52.0359
+Gnome Sort,Mixed,3000,232.402
+Gnome Sort,All Negative,3000,233.246
+Gnome Sort,All Positive,3000,234.408
+Gnome Sort,Already Sorted,3000,0.136051
+Gnome Sort,Reverse Sorted,3000,467.908
+Gnome Sort,Mixed,4500,531.653
+Gnome Sort,All Negative,4500,534.384
+Gnome Sort,All Positive,4500,526.937
+Gnome Sort,Already Sorted,4500,0.20315
+Gnome Sort,Reverse Sorted,4500,1032.05
+Gnome Sort,Mixed,6000,928.154
+Gnome Sort,All Negative,6000,933.893
+Gnome Sort,All Positive,6000,935.662
+Gnome Sort,Already Sorted,6000,0.387622
+Gnome Sort,Reverse Sorted,6000,1884.38
+Gnome Sort,Mixed,7000,1275.36
+Gnome Sort,All Negative,7000,1274.34
+Gnome Sort,All Positive,7000,1295.21
+Gnome Sort,Already Sorted,7000,0.321481
+Gnome Sort,Reverse Sorted,7000,2573.66
+Gnome Sort,Mixed,8000,1674.3
+Gnome Sort,All Negative,8000,1646.99
+Gnome Sort,All Positive,8000,1670.14
+Gnome Sort,Already Sorted,8000,0.368021
+Gnome Sort,Reverse Sorted,8000,3303.43
+Gnome Sort,Mixed,9000,2103.89
+Gnome Sort,All Negative,9000,2120.88
+Gnome Sort,All Positive,9000,2082.41
+Gnome Sort,Already Sorted,9000,0.511762
+Gnome Sort,Reverse Sorted,9000,4183.45
+Gnome Sort,Mixed,10000,2594.56
+Gnome Sort,All Negative,10000,2597.79
+Gnome Sort,All Positive,10000,2586.66
+Gnome Sort,Already Sorted,10000,0.470862
+Gnome Sort,Reverse Sorted,10000,5172.54
+Spreadsort,Mixed,10,0.00746
+Spreadsort,All Negative,10,0.00421
+Spreadsort,All Positive,10,0.00377
+Spreadsort,Already Sorted,10,0.00335
+Spreadsort,Reverse Sorted,10,0.0032
+Spreadsort,Mixed,50,0.01569
+Spreadsort,All Negative,50,0.01583
+Spreadsort,All Positive,50,0.01472
+Spreadsort,Already Sorted,50,0.01153
+Spreadsort,Reverse Sorted,50,0.01622
+Spreadsort,Mixed,100,0.03373
+Spreadsort,All Negative,100,0.033601
+Spreadsort,All Positive,100,0.03531
+Spreadsort,Already Sorted,100,0.01875
+Spreadsort,Reverse Sorted,100,0.04753
+Spreadsort,Mixed,300,0.177011
+Spreadsort,All Negative,300,0.167181
+Spreadsort,All Positive,300,0.1672
+Spreadsort,Already Sorted,300,0.041801
+Spreadsort,Reverse Sorted,300,0.281451
+Spreadsort,Mixed,750,0.851943
+Spreadsort,All Negative,750,0.860173
+Spreadsort,All Positive,750,0.865183
+Spreadsort,Already Sorted,750,0.102321
+Spreadsort,Reverse Sorted,750,1.58136
+Spreadsort,Mixed,1000,1.52109
+Spreadsort,All Negative,1000,1.44007
+Spreadsort,All Positive,1000,1.53095
+Spreadsort,Already Sorted,1000,0.12849
+Spreadsort,Reverse Sorted,1000,2.8082
+Spreadsort,Mixed,3000,12.3515
+Spreadsort,All Negative,3000,12.4519
+Spreadsort,All Positive,3000,12.3466
+Spreadsort,Already Sorted,3000,0.389092
+Spreadsort,Reverse Sorted,3000,24.5919
+Spreadsort,Mixed,4500,28.0647
+Spreadsort,All Negative,4500,28.0608
+Spreadsort,All Positive,4500,27.4241
+Spreadsort,Already Sorted,4500,0.552732
+Spreadsort,Reverse Sorted,4500,55.3712
+Spreadsort,Mixed,6000,48.8637
+Spreadsort,All Negative,6000,48.528
+Spreadsort,All Positive,6000,49.3917
+Spreadsort,Already Sorted,6000,0.809712
+Spreadsort,Reverse Sorted,6000,97.4127
+Spreadsort,Mixed,7000,67.212
+Spreadsort,All Negative,7000,65.9428
+Spreadsort,All Positive,7000,67.7642
+Spreadsort,Already Sorted,7000,0.956423
+Spreadsort,Reverse Sorted,7000,131.712
+Spreadsort,Mixed,8000,88.6997
+Spreadsort,All Negative,8000,85.0555
+Spreadsort,All Positive,8000,85.4515
+Spreadsort,Already Sorted,8000,1.02112
+Spreadsort,Reverse Sorted,8000,173.3
+Spreadsort,Mixed,9000,108.137
+Spreadsort,All Negative,9000,110.408
+Spreadsort,All Positive,9000,111.69
+Spreadsort,Already Sorted,9000,1.25077
+Spreadsort,Reverse Sorted,9000,219.353
+Spreadsort,Mixed,10000,135.059
+Spreadsort,All Negative,10000,136.624
+Spreadsort,All Positive,10000,140.58
+Spreadsort,Already Sorted,10000,1.22674
+Spreadsort,Reverse Sorted,10000,271.58

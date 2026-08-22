@@ -2,28 +2,33 @@
 // Created by MattFor on 31.03.2025.
 //
 
-#include "../include/Value.h"
+#include "sorting_algorithms.h"
 
-bool shell_sort_step(std::vector<Value>& values, int &arrayAccesses, int &comparisons, const int duration_ms)
+bool shell_sort_step(std::vector<Value>& values, int& arrayAccesses, int& comparisons, const int duration_ms)
 {
-    static int i = 0;
-    static int j = 0;
-    static int gap = 0;
-    static bool initialized = false;
-    static bool inInnerLoop = false;
+    static std::uint64_t generation  = 0;
+    static size_t        i           = 0;
+    static size_t        j           = 0;
+    static size_t        gap         = 0;
+    static bool          inInnerLoop = false;
 
-    if (!initialized)
+    // Re-initialize whenever a new sort has been started
+    if (sorting_state_stale(generation))
     {
-        gap = static_cast<int>(values.size()) / 2;
-        i = gap;
+        gap         = values.size() / 2;
+        i           = gap;
+        j           = gap;
         inInnerLoop = false;
-        initialized = true;
     }
 
-    // Sorting done, prepare for next sort
-    if (gap <= 0)
+    if (values.size() < 2)
     {
-        initialized = false;
+        return true;
+    }
+
+    // Every gap has been worked through, the array is sorted
+    if (gap == 0)
+    {
         return true;
     }
 
@@ -31,16 +36,16 @@ bool shell_sort_step(std::vector<Value>& values, int &arrayAccesses, int &compar
     {
         if (!inInnerLoop)
         {
-            j = i;
+            j           = i;
             inInnerLoop = true;
         }
 
         // Continue shifting the element at position j back if necessary
         if (j >= gap)
         {
-            const int leftVal = values[j - gap].getValue();
+            const float leftVal = values[j - gap].getValue();
             arrayAccesses++; // Count access for values[j-gap]
-            const int currentVal = values[j].getValue();
+            const float currentVal = values[j].getValue();
             arrayAccesses++; // Count access for values[j]
 
             comparisons++;
@@ -48,9 +53,10 @@ bool shell_sort_step(std::vector<Value>& values, int &arrayAccesses, int &compar
             {
                 std::swap(values[j - gap], values[j]);
                 arrayAccesses += 2; // Count two accesses for the swap
-                playTone(values[j].getValue(), duration_ms);
+                playTone(values[j - gap].getValue(), duration_ms);
                 j -= gap;
-                return false;  // Continue inner loop in the next step
+
+                return false; // Continue inner loop in the next step
             }
         }
 
@@ -62,9 +68,9 @@ bool shell_sort_step(std::vector<Value>& values, int &arrayAccesses, int &compar
     }
 
     // Finished one pass, reducing the gap
-    gap /= 2;
-    i = gap;
+    gap         /= 2;
+    i           = gap;
     inInnerLoop = false;
 
-    return false;
+    return gap == 0;
 }

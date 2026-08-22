@@ -1,3 +1,14 @@
+build
+cmake-build-*
+out
+CMakeUserPresets.json
+
 .idea
-vendor
-cmake-build-debug
+.vs
+.vscode
+*.swp
+*.user
+
+__pycache__
+.venv
+venv
