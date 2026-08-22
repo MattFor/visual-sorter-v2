@@ -87,6 +87,6 @@ ctest --test-dir build --output-on-failure
 
 ## Licence
 
-MIT - see [LICENSE](LICENSE).
+MIT [LICENSE](LICENSE).
 
 By MattFor
