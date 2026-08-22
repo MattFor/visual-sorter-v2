@@ -2,196 +2,195 @@
 // Created by MattFor on 31.03.2025.
 //
 
-#include <thread>
-#include <windows.h>
+#include <mutex>
+#include <atomic>
+#include <cmath>
+#include <vector>
+#include <numbers>
 #include <algorithm>
 
-#include "sound.hpp"
+#include "../include/sound.hpp"
 
-void playTone(const int value, const int duration_ms)
+#ifdef VISUAL_SORTER_WITH_AUDIO
+
+#include <SDL3/SDL_log.h>
+#include <SDL3/SDL_init.h>
+#include <SDL3/SDL_audio.h>
+
+namespace
+{
+    constexpr int   SAMPLE_RATE = 48000;
+    constexpr float AMPLITUDE   = 0.16f;
+
+    constexpr float MIN_FREQUENCY = 220.0f;
+    constexpr float MAX_FREQUENCY = 1760.0f;
+
+    constexpr int MIN_TONE_MS = 8;
+    constexpr int MAX_TONE_MS = 45;
+
+    constexpr int MAX_QUEUED_MS = 80;
+
+    std::mutex       g_mutex;
+    SDL_AudioStream* g_stream        = nullptr;
+    bool             g_ownsSubsystem = false;
+
+    std::atomic g_rangeMin{
+        0.0f
+    };
+    std::atomic g_rangeMax{
+        0.0f
+    };
+
+    std::vector<float> g_samples;
+
+    float frequency_for(const float value)
+    {
+        const float lo = g_rangeMin.load(std::memory_order_relaxed);
+        const float hi = g_rangeMax.load(std::memory_order_relaxed);
+
+        float t = 0.5f;
+        if (hi > lo)
+        {
+            t = std::clamp(( value - lo ) / ( hi - lo ), 0.0f, 1.0f);
+        }
+
+        return MIN_FREQUENCY * std::pow(MAX_FREQUENCY / MIN_FREQUENCY, t);
+    }
+}
+
+bool audio_init()
+{
+    std::lock_guard lock(g_mutex);
+
+    if (g_stream != nullptr)
+    {
+        return true;
+    }
+
+    if (!SDL_WasInit(SDL_INIT_AUDIO))
+    {
+        if (!SDL_InitSubSystem(SDL_INIT_AUDIO))
+        {
+            SDL_Log("Audio unavailable, continuing without sound: %s", SDL_GetError());
+            return false;
+        }
+
+        g_ownsSubsystem = true;
+    }
+
+    SDL_AudioSpec spec{};
+    spec.format   = SDL_AUDIO_F32;
+    spec.channels = 1;
+    spec.freq     = SAMPLE_RATE;
+
+    g_stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, nullptr, nullptr);
+    if (g_stream == nullptr)
+    {
+        SDL_Log("Could not open an audio device %s", SDL_GetError());
+
+        if (g_ownsSubsystem)
+        {
+            SDL_QuitSubSystem(SDL_INIT_AUDIO);
+            g_ownsSubsystem = false;
+        }
+
+        return false;
+    }
+
+    SDL_ResumeAudioStreamDevice(g_stream);
+    return true;
+}
+
+void audio_shutdown()
+{
+    std::lock_guard lock(g_mutex);
+
+    if (g_stream != nullptr)
+    {
+        SDL_DestroyAudioStream(g_stream);
+        g_stream = nullptr;
+    }
+
+    if (g_ownsSubsystem)
+    {
+        SDL_QuitSubSystem(SDL_INIT_AUDIO);
+        g_ownsSubsystem = false;
+    }
+
+    g_samples.clear();
+    g_samples.shrink_to_fit();
+}
+
+void playTone(const float value, const int duration_ms)
 {
     if (duration_ms < 0)
     {
         return;
     }
 
-    std::thread([value, duration_ms] {
-        constexpr int minFrequency = 1;
-        constexpr int maxFrequency = 5000;
+    std::lock_guard lock(g_mutex);
 
-        int frequency = minFrequency + value * (maxFrequency - minFrequency) / 120;
-        frequency = std::clamp(frequency, minFrequency, maxFrequency);
+    if (g_stream == nullptr)
+    {
+        return;
+    }
 
-        Beep(frequency, std::max(duration_ms, 10));
-    }).detach();
+    constexpr int maxQueuedBytes = MAX_QUEUED_MS * SAMPLE_RATE / 1000 * static_cast<int>(sizeof(float));
+    if (SDL_GetAudioStreamQueued(g_stream) > maxQueuedBytes)
+    {
+        return;
+    }
+
+    const int   milliseconds = std::clamp(duration_ms, MIN_TONE_MS, MAX_TONE_MS);
+    const int   sampleCount  = milliseconds * SAMPLE_RATE / 1000;
+    const float frequency    = frequency_for(value);
+    const float step         = 2.0f * std::numbers::pi_v<float> * frequency / SAMPLE_RATE;
+
+    const int fade = std::max(1, sampleCount / 8);
+
+    g_samples.resize(static_cast<size_t>(sampleCount));
+    for (int i = 0; i < sampleCount; ++i)
+    {
+        float envelope = 1.0f;
+        if (i < fade)
+        {
+            envelope = static_cast<float>(i) / static_cast<float>(fade);
+        }
+        else if (i >= sampleCount - fade)
+        {
+            envelope = static_cast<float>(sampleCount - i) / static_cast<float>(fade);
+        }
+
+        g_samples[static_cast<size_t>(i)] = AMPLITUDE * envelope * std::sin(step * static_cast<float>(i));
+    }
+
+    SDL_PutAudioStreamData(g_stream, g_samples.data(), sampleCount * static_cast<int>(sizeof(float)));
 }
 
-void playTone(const float value, const int duration_ms)
+void audio_set_value_range(const float minimum, const float maximum)
 {
-    playTone(static_cast<int>(value), duration_ms);
+    if (!( maximum > minimum ))
+    {
+        return;
+    }
+
+    g_rangeMin.store(minimum, std::memory_order_relaxed);
+    g_rangeMax.store(maximum, std::memory_order_relaxed);
 }
 
+#else // VISUAL_SORTER_WITH_AUDIO
 
-//
-// Created by MattFor on 31.03.2025.
-//
+bool audio_init()
+{
+    return false;
+}void  audio_shutdown()
+{}void audio_set_value_range(float, float)
+{}void playTone(float, int)
+{}
 
-// #include <cmath>
-// #include <vector>
-// #include <thread>
-// #include <SDL3/SDL.h>
-//
-// // Helper: Generate a sine wave buffer given a frequency and duration.
-// std::vector<float> generateSineWave(const int frequency, const int duration_ms, const int sample_rate = 44100)
-// {
-//     const int samples = sample_rate * duration_ms / 1000;
-//     std::vector<float> buffer(samples);
-//     const double twoPiF = 2.0 * M_PI * frequency;
-//     for (int i = 0; i < samples; ++i)
-//     {
-//         constexpr float amplitude = 0.9f; // Normalized for float samples
-//         const double t = static_cast<double>(i) / sample_rate;
-//         buffer[i] = amplitude * std::sin(twoPiF * t);
-//     }
-//     return buffer;
-// }
-//
-// void playTone(float value, int duration_ms)
-// {
-//     if (duration_ms <= 0)
-//     {
-//         return;
-//     }
-//
-//     std::thread([value, duration_ms]() {
-//         // Map value to frequency
-//         const int frequency = 100 + static_cast<int>(value);
-//
-//         // Generate the sine wave buffer
-//         const auto buffer = generateSineWave(frequency, duration_ms);
-//
-//         // Initialize SDL
-//         if (SDL_Init(SDL_INIT_AUDIO) < 0)
-//         {
-//             SDL_Log("Failed to initialize SDL: %s", SDL_GetError());
-//             return;
-//         }
-//
-//         // Set up the desired audio specification
-//         SDL_AudioSpec spec;
-//         SDL_zero(spec);
-//         spec.freq = 44100;
-//         spec.format = SDL_AUDIO_F32;
-//         spec.channels = 1;
-//
-//         // Open the default audio device for playback
-//         const SDL_AudioDeviceID dev = SDL_OpenAudioDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec);
-//         if (dev == 0)
-//         {
-//             SDL_Log("Failed to open audio device: %s", SDL_GetError());
-//             SDL_Quit();
-//             return;
-//         }
-//
-//         // Create an audio stream to handle audio data
-//         SDL_AudioStream *stream = SDL_CreateAudioStream(&spec, &spec);
-//         if (!stream)
-//         {
-//             SDL_Log("Failed to create audio stream: %s", SDL_GetError());
-//             SDL_CloseAudioDevice(dev);
-//             SDL_Quit();
-//             return;
-//         }
-//
-//         // Put the generated audio data into the stream
-//         if (SDL_PutAudioStreamData(stream, buffer.data(), buffer.size() * sizeof(float)) < 0)
-//         {
-//             SDL_Log("Failed to put audio data into stream: %s", SDL_GetError());
-//             SDL_DestroyAudioStream(stream);
-//             SDL_CloseAudioDevice(dev);
-//             SDL_Quit();
-//             return;
-//         }
-//
-//         // Start playback
-//         SDL_ResumeAudioDevice(dev);
-//
-//         // Wait for the tone to finish
-//         SDL_Delay(duration_ms + 50);
-//
-//         // Clean up
-//         SDL_DestroyAudioStream(stream);
-//         SDL_CloseAudioDevice(dev);
-//         SDL_Quit();
-//     }).detach();
-// }
-//
-// void playTone(int value, int duration_ms)
-// {
-//     if (duration_ms <= 0)
-//     {
-//         return;
-//     }
-//
-//     std::thread([value, duration_ms]() {
-//         // Map value to frequency
-//         const int frequency = 100 + static_cast<int>(value);
-//
-//         // Generate the sine wave buffer
-//         const auto buffer = generateSineWave(frequency, duration_ms);
-//
-//         // Initialize SDL
-//         if (SDL_Init(SDL_INIT_AUDIO) < 0)
-//         {
-//             SDL_Log("Failed to initialize SDL: %s", SDL_GetError());
-//             return;
-//         }
-//
-//         // Set up the desired audio specification
-//         SDL_AudioSpec spec;
-//         SDL_zero(spec);
-//         spec.freq = 44100;
-//         spec.format = SDL_AUDIO_F32;
-//         spec.channels = 1;
-//
-//         // Open the default audio device for playback
-//         const SDL_AudioDeviceID dev = SDL_OpenAudioDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec);
-//         if (dev == 0)
-//         {
-//             SDL_Log("Failed to open audio device: %s", SDL_GetError());
-//             SDL_Quit();
-//             return;
-//         }
-//
-//         // Create an audio stream to handle audio data
-//         SDL_AudioStream *stream = SDL_CreateAudioStream(&spec, &spec);
-//         if (!stream)
-//         {
-//             SDL_Log("Failed to create audio stream: %s", SDL_GetError());
-//             SDL_CloseAudioDevice(dev);
-//             SDL_Quit();
-//             return;
-//         }
-//
-//         // Put the generated audio data into the stream
-//         if (SDL_PutAudioStreamData(stream, buffer.data(), buffer.size() * sizeof(float)) < 0)
-//         {
-//             SDL_Log("Failed to put audio data into stream: %s", SDL_GetError());
-//             SDL_DestroyAudioStream(stream);
-//             SDL_CloseAudioDevice(dev);
-//             SDL_Quit();
-//             return;
-//         }
-//
-//         // Start playback
-//         SDL_ResumeAudioDevice(dev);
-//
-//         // Wait for the tone to finish
-//         SDL_Delay(duration_ms + 50);
-//
-//         // Clean up
-//         SDL_DestroyAudioStream(stream);
-//         SDL_CloseAudioDevice(dev);
-//         SDL_Quit();
-//     }).detach();
-// }
+#endif // VISUAL_SORTER_WITH_AUDIO
+
+void playTone(const int value, const int duration_ms)
+{
+    playTone(static_cast<float>(value), duration_ms);
+}

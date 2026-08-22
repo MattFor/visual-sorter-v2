@@ -5,12 +5,23 @@
 #include <random>
 #include <vector>
 
-#include "../include/Value.h"
+#include "sorting_algorithms.h"
 
-// Function to randomise a single step in the value vector
-bool randomize_step(std::vector<Value>& values, int& arrayAccesses, int& _, const int duration_ms)
+bool randomize_step(std::vector<Value>& values, int& arrayAccesses, int& comparisons, const int duration_ms)
 {
-    static size_t randomStep = 0; // Static counter to track the current step
+    static std::uint64_t generation = 0;
+    static size_t        randomStep = 0; // Static counter to track the current step
+
+    static std::random_device rd;        // Non-deterministic seed source
+    static std::mt19937       gen(rd()); // Mersenne Twister engine seeded with rd()
+
+    // Re-initialize whenever a new sort has been started
+    if (sorting_state_stale(generation))
+    {
+        randomStep = 0;
+    }
+
+    (void)comparisons; // Shuffling never compares anything
 
     // Check if all steps have been completed
     if (randomStep >= values.size())
@@ -19,13 +30,8 @@ bool randomize_step(std::vector<Value>& values, int& arrayAccesses, int& _, cons
         return true;    // Indicate that randomisation is complete
     }
 
-    // Initialize a random number generator and distribution
-    static std::random_device rd;                                          // Non-deterministic random number generator
-    static std::mt19937 gen(rd());                                      // Mersenne Twister engine seeded with rd()
-    std::uniform_int_distribution<size_t> dis(0, values.size() - 1);   // Uniform distribution over valid indices
-
-    // Generate a random index
-    const size_t j = dis(gen);
+    std::uniform_int_distribution dis(randomStep, values.size() - 1);
+    const size_t                  j = dis(gen);
 
     // Swap the current element with the randomly chosen element
     std::swap(values[randomStep], values[j]);

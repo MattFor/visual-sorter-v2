@@ -5,42 +5,46 @@
 #include <random>
 #include <algorithm>
 
-#include "../include/Value.h"
+#include "sorting_algorithms.h"
 
-bool isSorted(const std::vector<Value>& values, int &comparisons, int &arrayAccesses)
+namespace
 {
-    for (size_t i = 0; i < values.size() - 1; i++)
+    bool is_sorted_with_counters(const std::vector<Value>& values, int& comparisons, int& arrayAccesses)
     {
-        comparisons++;
-        arrayAccesses += 2;
-
-        if (values[i].getValue() > values[i+1].getValue())
+        if (values.size() < 2)
         {
-            return false;
+            return true;
         }
-    }
 
-    return true;
+        for (size_t i = 0; i + 1 < values.size(); i++)
+        {
+            comparisons++;
+            arrayAccesses += 2;
+
+            if (values[i].getValue() > values[i + 1].getValue())
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }
 
 // Randomly shuffle until we get a sorted array
-bool bogo_sort_step(std::vector<Value>& values, int &arrayAccesses, int &comparisons, const int duration_ms)
+bool bogo_sort_step(std::vector<Value>& values, int& arrayAccesses, int& comparisons, const int duration_ms)
 {
-    if (isSorted(values, comparisons, arrayAccesses))
+    static std::mt19937 rng(std::random_device{}());
+
+    if (is_sorted_with_counters(values, comparisons, arrayAccesses))
     {
         return true;
     }
 
-    std::mt19937 rng(std::random_device{}());
     std::ranges::shuffle(values, rng);
+    arrayAccesses += 2 * static_cast<int>(values.size());
 
-    if (duration_ms > 0)
-    {
-        for (auto& v : values)
-        {
-            playTone(v.getValue(), duration_ms);
-        }
-    }
+    playTone(values.front().getValue(), duration_ms);
 
     return false;
 }

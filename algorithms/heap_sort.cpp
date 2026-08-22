@@ -2,29 +2,49 @@
 // Created by MattFor on 31.03.2025.
 //
 
-#include "../include/Value.h"
+#include <cstddef>
 
-bool heap_sort_step(std::vector<Value>& values, int &arrayAccesses, int &comparisons, const int duration_ms)
+#include "sorting_algorithms.h"
+
+bool heap_sort_step(std::vector<Value>& values, int& arrayAccesses, int& comparisons, const int duration_ms)
 {
     // Static state for incremental sorting
-    static bool buildingHeap = true;
-    static int  heapSize     = static_cast<int>(values.size());
-    static int  i            = heapSize / 2 - 1; // Last non-leaf index
+    static std::uint64_t  generation   = 0;
+    static bool           buildingHeap = true;
+    static std::ptrdiff_t heapSize     = 0;
+    static std::ptrdiff_t i            = 0; // Last non-leaf index while building
+
+    // Re-initialize whenever a new sort has been started
+    if (sorting_state_stale(generation))
+    {
+        buildingHeap = true;
+        heapSize     = static_cast<std::ptrdiff_t>(values.size());
+        i            = heapSize / 2 - 1;
+    }
+
+    if (values.size() < 2)
+    {
+        return true;
+    }
+
+    // Keep the heap inside the array should it have shrunk mid-sort
+    heapSize = std::min(heapSize, static_cast<std::ptrdiff_t>(values.size()));
 
     // Sift down the element at index j until the subtree is a valid heap
-    auto heapify_full = [&](const int n, int j) {
+    auto heapify_full = [&](const std::ptrdiff_t n, std::ptrdiff_t j)
+    {
         while (true)
         {
-            int largest = j;
-            const int left = 2 * j + 1;
-            const int right = 2 * j + 2;
+            std::ptrdiff_t       largest = j;
+            const std::ptrdiff_t left    = 2 * j + 1;
+            const std::ptrdiff_t right   = 2 * j + 2;
 
             // Check left child
             if (left < n)
             {
-                const int leftVal = values[left].getValue();
+                const float leftVal = values[left].getValue();
                 arrayAccesses++; // Count access for left child
-                const int largestVal = values[largest].getValue();
+                const float largestVal = values[largest].getValue();
                 arrayAccesses++; // Count access for current largest
 
                 comparisons++;
@@ -37,9 +57,9 @@ bool heap_sort_step(std::vector<Value>& values, int &arrayAccesses, int &compari
             // Check right child
             if (right < n)
             {
-                const int rightVal = values[right].getValue();
+                const float rightVal = values[right].getValue();
                 arrayAccesses++; // Count access for right child
-                const int largestVal = values[largest].getValue();
+                const float largestVal = values[largest].getValue();
                 arrayAccesses++; // Count access for current largest
 
                 comparisons++;
@@ -68,7 +88,7 @@ bool heap_sort_step(std::vector<Value>& values, int &arrayAccesses, int &compari
     {
         if (i >= 0)
         {
-            heapify_full(heapSize, i);  // Fully heapify the subtree at index i
+            heapify_full(heapSize, i); // Fully heapify the subtree at index i
             i--;
 
             return false;
@@ -84,18 +104,14 @@ bool heap_sort_step(std::vector<Value>& values, int &arrayAccesses, int &compari
     {
         std::swap(values[0], values[heapSize - 1]);
         arrayAccesses += 2; // Increment for swap accesses
-        playTone(values[0].getValue(), duration_ms);
+        playTone(values[heapSize - 1].getValue(), duration_ms);
         heapSize--;
 
         // Fully reheapify the new root
         heapify_full(heapSize, 0);
+
         return false;
     }
-
-    // Sorting complete. Reset static state for future runs
-    buildingHeap = true;
-    heapSize     = static_cast<int>(values.size());
-    i            = heapSize / 2 - 1;
 
     return true;
 }

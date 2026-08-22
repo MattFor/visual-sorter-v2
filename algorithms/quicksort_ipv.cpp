@@ -4,154 +4,124 @@
 
 #include <vector>
 #include <utility>
-#include <algorithm>
 
-#include "../include/Value.h"
+#include "sorting_algorithms.h"
 
-bool quicksort_step(std::vector<Value>& values, int &arrayAccesses, int &comparisons, const int duration_ms)
+bool quicksort_step(std::vector<Value>& values, int& arrayAccesses, int& comparisons, const int duration_ms)
 {
-    static int i = 0, j = 0;
-    static float pivot = 0.0f;
-    static int low = 0, high = 0;
-    static bool initialized = false;
-    static bool partitioning = false;
-    static std::vector<std::pair<int, int>> stack;
+    static std::uint64_t                                          generation   = 0;
+    static std::ptrdiff_t                                         i            = 0, j = 0;
+    static float                                                  pivot        = 0.0f;
+    static std::ptrdiff_t                                         low          = 0, high = 0;
+    static bool                                                   partitioning = false;
+    static std::vector<std::pair<std::ptrdiff_t, std::ptrdiff_t>> stack;
 
-    if (!initialized)
+    // Re-initialize whenever a new sort has been started. Leftover ranges from an
+    // abandoned sort would index outside a smaller array and corrupt memory.
+    if (sorting_state_stale(generation))
     {
         stack.clear();
-        stack.emplace_back(0, static_cast<int>(values.size()) - 1);
-        initialized = true;
-    }
-
-    // Process until all partitions are sorted
-    if (!stack.empty() || partitioning)
-    {
-        if (!partitioning)
-        {
-            // Pop the next subarray
-            auto [l, r] = stack.back();
-            stack.pop_back();
-            low = l;
-            high = r;
-
-            if (low >= high)
-            {
-                return false; // This segment is already sorted
-            }
-
-            // Check if the current segment is already sorted
-            bool sortedSegment = true;
-            for (int k = low; k < high; k++)
-            {
-                const int leftVal = values[k].getValue();
-                arrayAccesses++; // access for values[k]
-                const int rightVal = values[k + 1].getValue();
-                arrayAccesses++; // access for values[k+1]
-
-                comparisons++;
-                if (leftVal > rightVal)
-                {
-                    sortedSegment = false;
-                    break;
-                }
-            }
-            if (sortedSegment)
-            {
-                return false;
-            }
-
-            // Use median-of-three pivot selection
-            const int mid = low + (high - low) / 2;
-            const auto a = static_cast<float>(values[low].getValue());
-            arrayAccesses++; // access for values[low]
-            const auto b = static_cast<float>(values[mid].getValue());
-            arrayAccesses++; // access for values[mid]
-            const auto c = static_cast<float>(values[high].getValue());
-            arrayAccesses++; // access for values[high]
-
-            float med;
-            // Determine the median.
-            comparisons++; // for (a <= b)
-            comparisons++; // for (b <= c)
-            if ((a <= b && b <= c) || (c <= b && b <= a))
-            {
-                med = b;
-            }
-            else
-            {
-                comparisons++; // for (b <= a)
-                comparisons++; // for (a <= c)
-                if ((b <= a && a <= c) || (c <= a && a <= b))
-                {
-                    med = a;
-                }
-                else
-                {
-                    med = c;
-                }
-            }
-
-            // Identify the pivot index
-            comparisons++; // for (med == a)
-            comparisons++; // for (med == b) in the ternary operation
-            const int pivotIndex = med == a ? low : med == b ? mid : high;
-
-            // Move pivot to end
-            std::swap(values[pivotIndex], values[high]);
-            arrayAccesses += 2; // Count swap accesses
-            // Retrieve pivot value
-            pivot = static_cast<float>(values[high].getValue());
-            arrayAccesses++; // access for pivot
-
-            i = low;
-            j = low;
-            partitioning = true;
-        }
-
-        // Partitioning: Process one element per call
-        if (j < high)
-        {
-            const int currentVal = values[j].getValue();
-            arrayAccesses++; // access for values[j]
-
-            comparisons++;   // for currentVal < pivot comparison
-            if (static_cast<float>(currentVal) < pivot)
-            {
-                std::swap(values[i], values[j]);
-                arrayAccesses += 2; // Count swap accesses.
-                playTone(values[i].getValue(), duration_ms);
-                i++;
-            }
-
-            j++;
-            return false;
-        }
-
-        // Finalize partition: place pivot in its correct position
-        std::swap(values[i], values[high]);
-        arrayAccesses += 2; // Count swap accesses
-        playTone(values[i].getValue(), duration_ms);
         partitioning = false;
 
-        // Push left subarray
-        comparisons++; // for low < i - 1
-        if (low < i - 1)
+        if (values.size() > 1)
         {
-            stack.emplace_back(low, i - 1);
+            stack.emplace_back(0, static_cast<std::ptrdiff_t>(values.size()) - 1);
+        }
+    }
+
+    if (values.size() < 2)
+    {
+        return true;
+    }
+
+    if (stack.empty() && !partitioning)
+    {
+        return true;
+    }
+
+    if (!partitioning)
+    {
+        // Pop the next subarray
+        auto [l, r] = stack.back();
+        stack.pop_back();
+        low  = l;
+        high = r;
+
+        if (low >= high)
+        {
+            return false; // This segment is already sorted
         }
 
-        // Push right subarray
-        comparisons++; // for i + 1 < high
-        if (i + 1 < high)
+        // Use median-of-three pivot selection, which keeps already sorted and
+        // reverse sorted input off quicksort's O(n^2) worst case
+        const std::ptrdiff_t mid = low + ( high - low ) / 2;
+        const float          a   = values[low].getValue();
+        arrayAccesses++; // access for values[low]
+        const float b = values[mid].getValue();
+        arrayAccesses++; // access for values[mid]
+        const float c = values[high].getValue();
+        arrayAccesses++; // access for values[high]
+
+        std::ptrdiff_t pivotIndex;
+        comparisons += 2;
+        if (( a <= b && b <= c ) || ( c <= b && b <= a ))
         {
-            stack.emplace_back(i + 1, high);
+            pivotIndex = mid;
+        }
+        else
+        {
+            comparisons += 2;
+            pivotIndex  = ( b <= a && a <= c ) || ( c <= a && a <= b ) ? low : high;
         }
 
+        // Move pivot to end
+        std::swap(values[pivotIndex], values[high]);
+        arrayAccesses += 2; // Count swap accesses
+        // Retrieve pivot value
+        pivot         = values[high].getValue();
+        arrayAccesses++; // access for pivot
+
+        i            = low;
+        j            = low;
+        partitioning = true;
+    }
+
+    // Partitioning: Process one element per call
+    if (j < high)
+    {
+        const float currentVal = values[j].getValue();
+        arrayAccesses++; // access for values[j]
+
+        comparisons++; // for currentVal < pivot comparison
+        if (currentVal < pivot)
+        {
+            std::swap(values[i], values[j]);
+            arrayAccesses += 2; // Count swap accesses
+            playTone(values[i].getValue(), duration_ms);
+            i++;
+        }
+
+        j++;
         return false;
     }
 
-    // Reset static state for future runs
-    initialized = false;
-    return true;
+    // Finalize partition: place pivot in its correct position
+    std::swap(values[i], values[high]);
+    arrayAccesses += 2; // Count swap accesses
+    playTone(values[i].getValue(), duration_ms);
+    partitioning = false;
+
+    // Push left subarray
+    if (low < i - 1)
+    {
+        stack.emplace_back(low, i - 1);
+    }
+
+    // Push right subarray
+    if (i + 1 < high)
+    {
+        stack.emplace_back(i + 1, high);
+    }
+
+    return stack.empty();
 }

@@ -2,262 +2,93 @@
 // Created by MattFor on 31.03.2025.
 //
 
-#include <thread>
 #include <chrono>
-#include <ranges>
-#include <fstream>
+#include <vector>
+#include <iostream>
+#include <algorithm>
+
 #include <imgui.h>
-#include <functional>
-#include <unordered_set>
-#include <SDL3/SDL_log.h>
-#include <SDL3/SDL_init.h>
-#include <SDL3/SDL_hints.h>
 #include <imgui_impl_glfw.h>
-#include <SDL3/SDL_oldnames.h>
 #include <imgui_impl_opengl3.h>
 
-#include "logic.cpp"
+#include "include/logic.hpp"
+#include "include/sound.hpp"
+#include "include/benchmark.hpp"
+#include "algorithms/sorting_algorithms.h"
+
+namespace
+{
+    using Clock = std::chrono::steady_clock;
+
+    // Show the settings menu again after this long without any input
+    constexpr int IDLE_SECONDS = 10;
+
+    // Upper bound on the work one frame may do, so a fast algorithm on a huge
+    // array can never stall the window past a frame
+    constexpr int    MAX_STEPS_PER_FRAME       = 20000;
+    constexpr double FRAME_STEP_BUDGET_SECONDS = 0.006;
+
+    // Scrambling is not the thing being measured, so it always takes about as
+    // long regardless of how many bars there are
+    constexpr double RANDOMIZE_SECONDS = 1.5;
+
+    // Rising-edge detector: without one, a held key retriggers every single frame
+    class KeyLatch
+    {
+        bool m_wasDown = false;
+
+    public:
+        bool pressed(GLFWwindow* window, const int key)
+        {
+            const bool down = glfwGetKey(window, key) == GLFW_PRESS;
+            const bool edge = down && !m_wasDown;
+            m_wasDown       = down;
+
+            return edge;
+        }
+    };
+
+    void glfw_error_callback(const int error, const char* description)
+    {
+        std::cerr << "GLFW error " << error << ": " << ( description != nullptr ? description : "" ) << '\n';
+    }
+}
 
 int main()
 {
-    // Obsolete because I don't know how to use this yet
-    SDL_SetHint(SDL_HINT_AUDIO_DRIVER, "directsound");
-    if (SDL_Init(SDL_INIT_AUDIO) < 0)
+    Settings           settings{};
+    std::vector<Value> values;
+
+    float minimumValue = 0.0f;
+    float maximumValue = 1.0f;
+
+    // Read the settings and get the initial sorting function
+    SortingAlgorithm sortingStep = read_settings(settings, values, minimumValue, maximumValue, false);
+
+    if (settings.performanceMeasurement)
     {
-        SDL_Log("Failed to initialize SDL audio: %s", SDL_GetError());
+        return run_performance_measurement(settings);
+    }
+
+    if (!sortingStep)
+    {
+        std::cerr << "No algorithm selected, nothing to do.\n";
         return 1;
     }
 
-    int comparisonCount = 0;
-    int arrayAccessCount = 0;
-
-    bool repeating = false;
-    bool randomized = false;
-    bool after_settings = false;
-
-    srand(static_cast<unsigned int>(time(nullptr)));
-
-    auto mode = MODE::SORTING;
-
-    Settings settings{};
-    std::vector<Value> values;
-    float maximum_value = 0.0;
-
-    // Read the settings and get the initial sorting function
-    auto sortingStep = read_settings(settings, values, maximum_value, repeating, arrayAccessCount, comparisonCount);
-
-    if (settings.performanceMeasurement == "y" || settings.performanceMeasurement == "Y")
+    // Audio is optional: if the device cannot be opened the visualiser runs silently
+    if (settings.soundEnabled && !audio_init())
     {
-        std::vector<int> sizes;
-        const bool multiTesting = settings.multipleTests == "y" || settings.multipleTests == "Y";
-        if (multiTesting)
-        {
-            sizes = {10, 50, 100, 300, 750, 1000, 3000, 4500, 6000, 7000, 8000, 9000, 10000}; //, 15000, 20000, 30000, 40000, 200000, 500000, 1000000};
-        }
-        else
-        {
-            sizes.push_back(settings.numValues);
-        }
-
-        // Define the conversion map for test types
-        std::unordered_map<PERFORMANCE_MODE, std::string> conversion =
-        {
-            { PERFORMANCE_MODE::MIXED,     "Mixed"          },
-            { PERFORMANCE_MODE::POSITIVES, "All Positive"   },
-            { PERFORMANCE_MODE::NEGATIVES, "All Negative"   },
-            { PERFORMANCE_MODE::SORTED,    "Already Sorted" },
-            { PERFORMANCE_MODE::REVERSED,  "Reverse Sorted" }
-        };
-
-        // Store results as a tuple (TestType, ArraySize, Duration_ms)
-        std::unordered_map<ALGORITHM, std::vector<std::tuple<std::string, int, double>>> results;
-
-        // Full algorithm names for displaying in the progress messages
-        std::unordered_map<ALGORITHM, std::string> algorithmNamesOnIncluded =
-        {
-            { ALGORITHM::BUBBLE,    "Bubble Sort (O(n^2))"                      },
-            { ALGORITHM::INSERTION, "Insertion Sort (O(n^2) worst | O(n) best)" },
-            { ALGORITHM::SELECTION, "Selection Sort (O(n^2))"                   },
-            { ALGORITHM::QUICKSORT, "Quicksort (O(n log n) avg | O(n^2) worst)" },
-            { ALGORITHM::SHELL,     "Shell Sort (O(n log^2 n))"                 },
-            { ALGORITHM::HEAP,      "Heap Sort (O(n log n))"                    },
-            { ALGORITHM::RADIX,     "Radix LSD Bucket Sort (O(nk))"             },
-            { ALGORITHM::COCKTAIL,  "Cocktail Sort (O(n^2))"                    },
-            { ALGORITHM::BOGO,      "Bogo Sort (O(n!))"                         },
-            { ALGORITHM::TIMSORT,   "Timsort (O(n) best | O(n log n) avg)"      },
-            { ALGORITHM::GNOMESORT, "Gnome Sort (O(n^2) worst | O(n) best)"     },
-            { ALGORITHM::SPREADSORT,"Spreadsort (Simplified) (near-linear)"     }
-        };
-
-        // A simpler set of names for CSV output
-        std::unordered_map<ALGORITHM, std::string> algorithmNames =
-        {
-            { ALGORITHM::BUBBLE,    "Bubble Sort"           },
-            { ALGORITHM::INSERTION, "Insertion Sort"        },
-            { ALGORITHM::SELECTION, "Selection Sort"        },
-            { ALGORITHM::QUICKSORT, "Quicksort"             },
-            { ALGORITHM::SHELL,     "Shell Sort"            },
-            { ALGORITHM::HEAP,      "Heap Sort"             },
-            { ALGORITHM::RADIX,     "Radix LSD Bucket Sort" },
-            { ALGORITHM::COCKTAIL,  "Cocktail Sort"         },
-            { ALGORITHM::BOGO,      "Bogo Sort"             },
-            { ALGORITHM::TIMSORT,   "Timsort"               },
-            { ALGORITHM::GNOMESORT, "Gnome Sort"            },
-            { ALGORITHM::SPREADSORT,"Spreadsort"            }
-        };
-
-        // Exclude certain algorithms
-        std::unordered_set excluded =
-        {
-            ALGORITHM::BOGO
-        };
-
-        // Determine the total number of tests
-        // Total tests = (# of algorithms not excluded) * (# of test types [5]) * (# of sizes)
-        int totalTests = 0;
-        int testTypesCount = 5;
-        int sizesCount = static_cast<int>(sizes.size());
-        for (const auto & algo : algoConfig | std::views::keys)
-        {
-            if (!excluded.contains(algo))
-            {
-                totalTests += testTypesCount * sizesCount;
-            }
-        }
-
-        int currentTest = 0;
-
-        for (const auto & [algo, config] : algoConfig)
-        {
-            if (excluded.contains(algo))
-            {
-                continue;
-            }
-
-            SortingAlgorithm func = config.func;
-            std::vector<std::tuple<std::string, int, double>> algoResults;
-
-            // Loop over each array size
-            for (int size : sizes)
-            {
-                // Loop over each test type
-                for (int i = 0; i < testTypesCount; i++)
-                {
-                    const auto perf_mode = static_cast<PERFORMANCE_MODE>(i);
-                    currentTest++;
-
-                    int tabCount;
-                    std::string algName = algorithmNamesOnIncluded[algo];
-
-                    if (algName.size() < 25)
-                    {
-                        tabCount = 3;
-                    }
-                    else if (algName.size() < 35)
-                    {
-                        tabCount = 2;
-                    }
-                    else
-                    {
-                        tabCount = 1;
-
-                        // Too large
-                        if (algName == "Insertion Sort (O(n^2) worst | O(n) best)")
-                        {
-                            tabCount = 0;
-                        }
-                    }
-
-                    std::string tabStr(tabCount, '\t');
-                    std::cout << "Running test " << currentTest << " of " << totalTests
-                              << ": " << algName << tabStr
-                              << "\t| " << conversion[perf_mode]
-                              << (conversion[perf_mode] == "All Negative" ||
-                                  conversion[perf_mode] == "All Positive" ? "\t\t" :
-                                  conversion[perf_mode] == "Mixed" ? "\t\t\t" : "\t")
-                              << "| Array Size = " << size << '\n';
-
-                    // Generate test values with the given array size
-                    std::vector<Value> testValues = generate_values(perf_mode, size, settings.windowHeight, VALUE_TYPE::INTEGER);
-
-                    auto sortFunction = make_sorting_function(func, arrayAccessCount, comparisonCount, -10000);
-                    auto startTime = std::chrono::high_resolution_clock::now();
-                    while (!sortFunction(testValues, arrayAccessCount, comparisonCount, -10000))
-                    {
-                        // Loop until sorting is complete
-                    }
-
-                    auto endTime = std::chrono::high_resolution_clock::now();
-                    std::chrono::duration<double, std::milli> duration = endTime - startTime;
-
-                    algoResults.emplace_back(conversion[perf_mode], size, duration.count());
-                    std::cout << "> " << conversion[perf_mode] << ", Array Size = " << size
-                              << ": " << duration.count() << " ms" << '\n';
-                }
-            }
-
-            results[algo] = algoResults;
-        }
-
-        std::cout << "\nPerformance Measurement Results:\n";
-        for (const auto & [algo, algoResults] : results)
-        {
-            std::cout << algorithmNamesOnIncluded[algo] << ":\n";
-            for (const auto & tup : algoResults)
-            {
-                std::string testType;
-                int arraySize;
-                double timeMs;
-                std::tie(testType, arraySize, timeMs) = tup;
-                std::cout << "> " << testType << ", Array Size = " << arraySize << ": " << timeMs << " ms" << '\n';
-            }
-        }
-
-        // Save results to file in a csv-able format
-        std::string filename = multiTesting ? "../results/performance_results_multi.txt" : "../results/performance_results.txt";
-        if (std::ofstream outfile(filename); outfile.is_open())
-        {
-            outfile << "Algorithm,TestType,ArraySize,Duration_ms\n";
-            for (const auto & [algo, algoResults] : results)
-            {
-                for (const auto & tup : algoResults)
-                {
-                    std::string testType;
-                    int arraySize;
-                    double timeMs;
-                    std::tie(testType, arraySize, timeMs) = tup;
-                    outfile << algorithmNames[algo] << "," << testType << "," << arraySize << "," << timeMs << "\n";
-                }
-            }
-
-            outfile.close();
-            std::cout << "\nResults saved to " << filename << "\n";
-        }
-        else
-        {
-            std::cerr << "Error opening file for writing results.\n";
-        }
-
-        std::cout << "\nWould you like to draw the graphs? (y/n):\n";
-        std::string answer;
-        std::getline(std::cin, answer);
-        if (answer == "y" || answer == "Y")
-        {
-            if (int ret = std::system("python ../plot_results.py"); ret != 0)
-            {
-                std::cerr << "Error running the Python plotting script.\n";
-            }
-        }
-
-        std::cout << "Press Enter to close performance monitor...";
-        std::cin.get();
-
-        return 0;
+        settings.soundEnabled = false;
     }
+
+    glfwSetErrorCallback(glfw_error_callback);
 
     if (!glfwInit())
     {
-        return -1;
+        audio_shutdown();
+        std::cerr << "Failed to initialise GLFW.\n";
+        return 1;
     }
 
     /**
@@ -266,10 +97,12 @@ int main()
     glfwWindowHint(GLFW_FOCUSED, GLFW_TRUE);
     glfwWindowHint(GLFW_FLOATING, GLFW_TRUE);
     GLFWwindow* window = glfwCreateWindow(settings.windowWidth, settings.windowHeight, "Sorting Visualizer", nullptr, nullptr);
-    if (!window)
+    if (window == nullptr)
     {
         glfwTerminate();
-        return -1;
+        audio_shutdown();
+        std::cerr << "Failed to create a window.\n";
+        return 1;
     }
 
     glfwSetWindowUserPointer(window, &settings);
@@ -280,240 +113,256 @@ int main()
     glOrtho(0, settings.windowWidth, 0, settings.windowHeight, -1, 1);
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
-    glfwSwapInterval(0);
+
+    // Vsync on: the loop used to spin a core flat out redrawing frames nobody sees
+    glfwSwapInterval(1);
 
     // Initialize ImGui here for real-time performance statistics
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
-    ImGuiIO& io = ImGui::GetIO(); (void)io;
+    ImGui::GetIO().IniFilename = nullptr; // Do not litter the working directory
     // Setup ImGui style
     ImGui::StyleColorsDark();
     // Setup Platform/Renderer bindings
     ImGui_ImplGlfw_InitForOpenGL(window, true);
-    ImGui_ImplOpenGL3_Init("#version 330");
+    ImGui_ImplOpenGL3_Init(nullptr); // Let the backend pick a GLSL version that fits the context
 
-    update_bar_positions(values, settings.windowWidth);
+    int comparisonCount  = 0;
+    int arrayAccessCount = 0;
 
-    int step = 0;
+    int  sweepStep = 0;
+    auto mode      = MODE::RANDOMIZING;
 
-    bool sorted = false;
-    bool pWasPressed = false;
-    bool zWasPressed = false;
-    bool enterWasPressed = false;
-    bool settingsTriggered = false;
+    KeyLatch enterKey, pKey, zKey, oneKey, escapeKey;
 
-    auto idleStart = std::chrono::steady_clock::now();
+    auto   idleStart            = Clock::now();
+    auto   lastFrame            = Clock::now();
+    double stepAccumulator      = 0.0;
+    double randomizeAccumulator = 0.0;
 
     while (!glfwWindowShouldClose(window))
     {
-        glClear(GL_COLOR_BUFFER_BIT);
+        glfwPollEvents();
 
-        if (
-            mode != MODE::SETTINGS &&
-            (
-                glfwGetKey(window, GLFW_KEY_ENTER)  == GLFW_PRESS    ||
-                glfwGetKey(window, GLFW_KEY_P)      == GLFW_PRESS    ||
-                glfwGetKey(window, GLFW_KEY_Z)      == GLFW_PRESS    ||
-                glfwGetKey(window, GLFW_KEY_1)      == GLFW_PRESS
-            )
-        )
+        const auto   frameStart   = Clock::now();
+        const double frameSeconds = std::min(std::chrono::duration<double>(frameStart - lastFrame).count(), 0.25);
+        lastFrame                 = frameStart;
+
+        const bool wantsSettings  = oneKey.pressed(window, GLFW_KEY_1);
+        const bool wantsRandomize = zKey.pressed(window, GLFW_KEY_Z);
+        const bool wantsStep      = enterKey.pressed(window, GLFW_KEY_ENTER);
+
+        if (pKey.pressed(window, GLFW_KEY_P))
         {
-            idleStart = std::chrono::steady_clock::now();
-            settingsTriggered = false; // reset a trigger flag if any key is pressed
+            print_values(values);
         }
 
-        if (mode == MODE::COMPLETED)
+        if (escapeKey.pressed(window, GLFW_KEY_ESCAPE))
         {
-            step++;
-            repeating = true;
+            glfwSetWindowShouldClose(window, GLFW_TRUE);
         }
 
-        if (step >= static_cast<int>(values.size()))
+        if (wantsSettings || wantsRandomize || wantsStep)
         {
-            step = 0;
-            mode = MODE::IDLE;
-            idleStart = std::chrono::steady_clock::now();
+            idleStart = frameStart;
+        }
+
+        if (wantsRandomize)
+        {
+            std::cout << "Randomizing...\n";
+            comparisonCount  = 0;
+            arrayAccessCount = 0;
+            sweepStep        = 0;
+            begin_new_sort();
+            mode = MODE::RANDOMIZING;
+        }
+        else if (wantsSettings)
+        {
+            mode = MODE::SETTINGS;
+        }
+
+        // Blocks on the console; the window stays up but cannot be interacted with
+        if (mode == MODE::SETTINGS)
+        {
+            sortingStep = read_settings(settings, values, minimumValue, maximumValue, true);
+
+            if (console_input_closed() || !sortingStep)
+            {
+                break;
+            }
+
+            comparisonCount  = 0;
+            arrayAccessCount = 0;
+            sweepStep        = 0;
+            idleStart        = Clock::now();
+            lastFrame        = Clock::now();
+            stepAccumulator  = 0.0;
+
+            std::cout << "Randomizing...\n";
+            mode = MODE::RANDOMIZING;
         }
 
         update_bar_positions(values, settings.windowWidth);
 
-        // In IDLE mode, check for new key or idle timeout
-        if (mode == MODE::IDLE)
+        const int toneDuration = settings.soundEnabled ? static_cast<int>(settings.delaySeconds * 1000.0f) : -1;
+
+        // Work out how many algorithm steps this frame has earned
+        int stepBudget = 0;
+        if (settings.delaySeconds > 0.0f)
         {
-            if (glfwGetKey(window, GLFW_KEY_1) == GLFW_PRESS)
+            stepAccumulator += frameSeconds;
+            while (stepAccumulator >= settings.delaySeconds && stepBudget < MAX_STEPS_PER_FRAME)
             {
-                mode = MODE::SETTINGS;
+                stepAccumulator -= settings.delaySeconds;
+                stepBudget++;
             }
-            else
+        }
+        else
+        {
+            stepAccumulator = 0.0;
+            stepBudget      = MAX_STEPS_PER_FRAME;
+        }
+
+        switch (mode)
+        {
+            case MODE::RANDOMIZING:
             {
-                auto now = std::chrono::steady_clock::now();
+                randomizeAccumulator += frameSeconds;
 
-                if (auto idleDuration = std::chrono::duration_cast<std::chrono::seconds>(now - idleStart); idleDuration.count() >= 10 && !settingsTriggered)
+                const double perStep = values.empty() ? RANDOMIZE_SECONDS : RANDOMIZE_SECONDS / static_cast<double>(values.size());
+
+                int swaps = 0;
+                while (randomizeAccumulator >= perStep && swaps < MAX_STEPS_PER_FRAME)
                 {
-                    comparisonCount = 0;
-                    arrayAccessCount = 0;
+                    randomizeAccumulator -= perStep;
+                    swaps++;
 
-                    std::cout << "\nIdle for 10 seconds. Showing settings menu...\n";
+                    if (randomize_step(values, arrayAccessCount, comparisonCount, toneDuration))
+                    {
+                        refresh_value_range(values, minimumValue, maximumValue);
+
+                        // The scramble does not count towards the sort's statistics
+                        comparisonCount      = 0;
+                        arrayAccessCount     = 0;
+                        randomizeAccumulator = 0.0;
+
+                        // Start the chosen algorithm on a clean slate
+                        begin_new_sort();
+                        mode = MODE::SORTING;
+                        break;
+                    }
+                }
+
+                break;
+            }
+
+            case MODE::SORTING:
+            {
+                if (settings.automatic)
+                {
+                    for (int i = 0; i < stepBudget; ++i)
+                    {
+                        if (sortingStep(values, arrayAccessCount, comparisonCount, toneDuration))
+                        {
+                            mode      = MODE::COMPLETED;
+                            sweepStep = 0;
+                            break;
+                        }
+
+                        if (std::chrono::duration<double>(Clock::now() - frameStart).count() > FRAME_STEP_BUDGET_SECONDS)
+                        {
+                            break;
+                        }
+                    }
+                }
+                else if (wantsStep) // Manual stepping, one comparison per Enter
+                {
+                    if (sortingStep(values, arrayAccessCount, comparisonCount, toneDuration))
+                    {
+                        mode      = MODE::COMPLETED;
+                        sweepStep = 0;
+                    }
+                }
+
+                break;
+            }
+
+            case MODE::IDLE:
+            {
+                if (std::chrono::duration_cast<std::chrono::seconds>(frameStart - idleStart).count() >= IDLE_SECONDS)
+                {
+                    std::cout << "\nIdle for " << IDLE_SECONDS << " seconds. Showing settings menu...\n";
                     mode = MODE::SETTINGS;
-                    settingsTriggered = true;
                 }
-            }
-        }
 
-        // When in SETTINGS mode, block to get new parameters
-        if (mode == MODE::SETTINGS)
-        {
-            sortingStep = read_settings(settings, values, maximum_value, repeating, arrayAccessCount, comparisonCount);
-
-            // Reset a sorted flag because we are starting a new sort.
-            sorted = false;
-
-            // Reset idle timer.
-            idleStart = std::chrono::steady_clock::now();
-            after_settings = true;
-
-            if (!randomized)
-            {
-                std::cout << "Randomizing...\n";
-                mode = MODE::RANDOMIZING;
-            }
-        }
-
-        float currentDelay = 0;
-
-        const int sound = settings.sound + static_cast<int>(settings.delaySeconds) + 1;
-
-        // Handle how we advance through the graph
-        if (settings.automatic || mode == MODE::RANDOMIZING)
-        {
-            if (settings.delaySeconds > 0 && mode != MODE::COMPLETED && mode != MODE::RANDOMIZING)
-            {
-                currentDelay = settings.delaySeconds * 1000;
-                std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<int>(currentDelay)));
+                break;
             }
 
-            if (mode == MODE::SORTING || (after_settings && mode != MODE::RANDOMIZING))
-            {
-                randomized = false;
-                execute_logic(values, sortingStep, mode, sorted, arrayAccessCount, comparisonCount, sound);
-
-                /**
-                 * If we are right after changing settings, only after executing logic do we need to change to sorting mode
-                 * has we done that immediately, the program would seize up
-                 **/
-                if (after_settings)
-                {
-                    mode = MODE::SORTING;
-                    after_settings = false;
-                }
-            }
-            else if (mode == MODE::RANDOMIZING)
-            {
-                currentDelay = /* settings.delaySeconds > 0.1 ? settings.delaySeconds * 1000 : */ static_cast<float>(values.size()) / 100;
-
-                std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<int>(currentDelay)));
-
-                if (randomize_step(values, arrayAccessCount, comparisonCount, sound))
-                {
-                    /**
-                     * After randomizing, go into idle mode and initiate the settings interval
-                     **/
-                    mode = MODE::IDLE;
-                    randomized = true;
-
-                    if (!after_settings)
-                    {
-                        idleStart = std::chrono::steady_clock::now();
-                    }
-                }
-            }
-        }
-        else // Manual stepping
-        {
-            if (glfwGetKey(window, GLFW_KEY_ENTER) == GLFW_PRESS && !enterWasPressed)
-            {
-                if (mode == MODE::SORTING)
-                {
-                    execute_logic(values, sortingStep, mode, sorted, arrayAccessCount, comparisonCount, sound);
-                }
-                else if (mode == MODE::RANDOMIZING)
-                {
-                    currentDelay = settings.delaySeconds > 0.0 ? settings.delaySeconds * 1000 : static_cast<float>(values.size()) / 100;
-                    std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<int>(currentDelay)));
-
-                    if (randomize_step(values, arrayAccessCount, comparisonCount, sound))
-                    {
-                        mode = MODE::IDLE;
-                        idleStart = std::chrono::steady_clock::now();
-                    }
-                }
-                enterWasPressed = true;
-            }
-
-            if (glfwGetKey(window, GLFW_KEY_ENTER) == GLFW_RELEASE)
-            {
-                enterWasPressed = false;
-            }
+            case MODE::COMPLETED:
+            case MODE::SETTINGS:
+                break;
         }
 
-        if (glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS && !pWasPressed)
-        {
-            print_values(values);
-            pWasPressed = true;
-        }
-
-        if (glfwGetKey(window, GLFW_KEY_P) == GLFW_RELEASE)
-        {
-            pWasPressed = false;
-        }
-
-        if (glfwGetKey(window, GLFW_KEY_Z) == GLFW_PRESS && !zWasPressed)
-        {
-            zWasPressed = true;
-            comparisonCount = 0;
-            arrayAccessCount = 0;
-            mode = MODE::RANDOMIZING;
-            std::cout << "Randomizing...\n";
-        }
-
-        if (glfwGetKey(window, GLFW_KEY_Z) == GLFW_RELEASE)
-        {
-            zWasPressed = false;
-        }
-
-        if (mode == MODE::COMPLETED)
-        {
-            currentDelay = values.size() > 100 ? 0 : 10;
-            std::this_thread::sleep_for(std::chrono::milliseconds(values.size() > 100 ? 0 : 10));
-        }
+        glClear(GL_COLOR_BUFFER_BIT);
 
         // Draw the bars
-        draw_values(values, static_cast<float>(settings.windowWidth) / static_cast<float>(values.size()), static_cast<float>(settings.windowHeight), maximum_value, mode, step, sound);
+        const float barWidth = values.empty() ? 0.0f : static_cast<float>(settings.windowWidth) / static_cast<float>(values.size());
 
-        // Draw the ImGuI statistics
+        draw_values(values, barWidth, static_cast<float>(settings.windowHeight), minimumValue, maximumValue, mode, sweepStep, toneDuration);
+
+        // Advance the "finished" sweep only after it has been drawn
+        if (mode == MODE::COMPLETED)
+        {
+            sweepStep++;
+
+            if (sweepStep >= static_cast<int>(values.size()))
+            {
+                sweepStep = 0;
+                mode      = MODE::IDLE;
+                idleStart = Clock::now();
+            }
+        }
+
+        // Draw the ImGui statistics
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
-        ImGui::SetNextWindowSize(ImVec2(250, 100)); // Set a wider window size
-        ImGui::Begin("Statistics", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoBackground);
-        ImGui::SetWindowPos(ImVec2(10, 10));
-        ImGui::Text("Delay: %0.2fms", currentDelay);
+
+        ImGui::SetNextWindowPos(ImVec2(10, 10), ImGuiCond_Always);
+        ImGui::SetNextWindowBgAlpha(0.0f);
+        ImGui::Begin("Statistics", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav);
+
+        if (const SortConfig* config = find_algorithm(settings.algorithm))
+        {
+            ImGui::Text("%s  (%s)", config->name, config->complexity);
+        }
+
+        ImGui::Text("Delay: %0.2f ms", settings.delaySeconds * 1000.0f);
         ImGui::Text("Comparisons: %d", comparisonCount);
         ImGui::Text("Array accesses: %d", arrayAccessCount);
+        ImGui::Separator();
+        ImGui::Text("1 settings | Z shuffle | P print | Esc quit");
+
+        if (!settings.automatic)
+        {
+            ImGui::Text("Enter advances one step");
+        }
+
         ImGui::End();
 
         ImGui::Render();
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
         glfwSwapBuffers(window);
-        glfwPollEvents();
     }
 
     // Free all the memory
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();
+    glfwDestroyWindow(window);
     glfwTerminate();
+    audio_shutdown();
 
     return 0;
 }
