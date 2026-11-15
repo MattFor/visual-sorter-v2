@@ -1,4 +1,4 @@
-# visual-sorter-v2
+# Visual Sorter v2
 
 [![CI](https://github.com/MattFor/visual-sorter-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/MattFor/visual-sorter-v2/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/MattFor/visual-sorter-v2)](https://github.com/MattFor/visual-sorter-v2/releases)
