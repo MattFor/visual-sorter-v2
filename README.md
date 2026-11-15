@@ -62,8 +62,8 @@ it is done, keeping its progress in function-local statics.
 Requirements: C++20 compiler, CMake 3.20+ and OpenGL. GLFW, SDL3 and ImGui are automatically downloaded if missing.
 
 ```sh
-git clone --recurse-submodules <repository-url>
-cd visual-sorter-v2-uni-project
+git clone --recurse-submodules https://github.com/MattFor/visual-sorter-v2
+cd visual-sorter-v2
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ./build/VisualSorterProjectV2
