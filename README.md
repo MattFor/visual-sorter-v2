@@ -6,14 +6,14 @@
 
 Sorting algorithm visualiser made for a university project, with twelve algorithms drawn one comparison at a time with OpenGL.
 
-![Reverse sorted data, all algorithms](results/plots/multi/Reverse%20Sorted_combined_line.png)
+![Three runs of the visualiser on 120 values, Quicksort partitioning, Radix LSD copying a bucket pass back in red and Cocktail Sort with both ends sorted, next to the performance mode's plot of every algorithm on reverse sorted data](docs/images/showcase.png)
 
 ## Usage
 
 The program asks its questions on the console before opening the window; press Enter on any prompt to take the default.
 
 | Key     | Action                                  |
-| ------- | --------------------------------------- |
+|---------|-----------------------------------------|
 | `1`     | Reopen the settings menu on the console |
 | `Z`     | Reshuffle the array and start over      |
 | `P`     | Print the current values to the console |
@@ -36,20 +36,20 @@ Graphs are written to `results/plots/multi` for a multi-size run and
 
 ### Algorithms
 
-| #   | Algorithm               | Complexity                      |
-| --- | ----------------------- | ------------------------------- |
-| 1   | Bubble Sort             | O(n²)                           |
-| 2   | Insertion Sort          | O(n²) worst, O(n) best          |
-| 3   | Selection Sort          | O(n²)                           |
-| 4   | Quicksort               | O(n log n) average, O(n²) worst |
-| 5   | Shell Sort              | O(n log² n)                     |
-| 6   | Heap Sort               | O(n log n)                      |
-| 7   | Radix LSD Bucket Sort   | O(nk)                           |
-| 8   | Cocktail Sort           | O(n²)                           |
-| 9   | Bogo Sort               | O(n!)                           |
-| 10  | Timsort (simplified)    | O(n) best, O(n log n) average   |
-| 11  | Gnome Sort              | O(n²) worst, O(n) best          |
-| 12  | Spreadsort (simplified) | near-linear                     |
+| #  | Algorithm               | Complexity                      |
+|----|-------------------------|---------------------------------|
+| 1  | Bubble Sort             | O(n²)                           |
+| 2  | Insertion Sort          | O(n²) worst, O(n) best          |
+| 3  | Selection Sort          | O(n²)                           |
+| 4  | Quicksort               | O(n log n) average, O(n²) worst |
+| 5  | Shell Sort              | O(n log² n)                     |
+| 6  | Heap Sort               | O(n log n)                      |
+| 7  | Radix LSD Bucket Sort   | O(nk)                           |
+| 8  | Cocktail Sort           | O(n²)                           |
+| 9  | Bogo Sort               | O(n!)                           |
+| 10 | Timsort (simplified)    | O(n) best, O(n log n) average   |
+| 11 | Gnome Sort              | O(n²) worst, O(n) best          |
+| 12 | Spreadsort (simplified) | near-linear                     |
 
 Radix sort keys on the integer part of each value, shifted so the smallest one becomes zero, which is what lets it
 handle negative input.
@@ -78,7 +78,7 @@ sudo apt-get install libgl1-mesa-dev libx11-dev libxrandr-dev libxinerama-dev li
 ### Build options
 
 | Option                      | Default | Effect                                                               |
-| --------------------------- | ------- | -------------------------------------------------------------------- |
+|-----------------------------|---------|----------------------------------------------------------------------|
 | `VISUAL_SORTER_WITH_AUDIO`  | `ON`    | Build the SDL3 tone generator. With `OFF` visualiser runs silently.  |
 | `VISUAL_SORTER_FETCH_DEPS`  | `ON`    | Download missing dependencies. Set to `OFF` to not use the internet. |
 | `VISUAL_SORTER_BUILD_TESTS` | `ON`    | Build the correctness tests.                                         |
